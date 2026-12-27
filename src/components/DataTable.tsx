@@ -7,14 +7,14 @@ export function DataTable({ rows }: DataTableProps) {
   const [header, ...body] = rows;
 
   return (
-    <div className="my-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+    <div className="my-4 overflow-x-auto rounded-lg border border-[var(--line)]">
       <table className="w-full min-w-[420px] border-collapse text-sm">
         <thead>
-          <tr className="bg-blue-50/80 text-slate-800 dark:bg-slate-800 dark:text-slate-100">
+          <tr className="bg-[var(--sheet-subtle)] text-[var(--ink)]">
             {header.map((cell, idx) => (
               <th
                 key={idx}
-                className={`border-b border-r border-slate-200 px-3 py-2.5 font-semibold last:border-r-0 dark:border-slate-700 ${
+                className={`border-b border-r border-[var(--line)] px-3 py-2.5 font-semibold last:border-r-0 ${
                   idx === 0 ? 'text-left' : 'text-center'
                 }`}
               >
@@ -27,15 +27,15 @@ export function DataTable({ rows }: DataTableProps) {
           {body.map((row, rIdx) => (
             <tr
               key={rIdx}
-              className="border-b border-slate-200 bg-white last:border-b-0 odd:bg-slate-50/40 dark:border-slate-700 dark:bg-slate-900 dark:odd:bg-slate-900/60"
+              className="border-b border-[var(--line)] bg-[var(--sheet)] last:border-b-0"
             >
               {row.map((cell, cIdx) => (
                 <td
                   key={cIdx}
-                  className={`border-r border-slate-200 px-3 py-2 last:border-r-0 dark:border-slate-700 ${
+                  className={`border-r border-[var(--line)] px-3 py-2 last:border-r-0 ${
                     cIdx === 0
-                      ? 'font-medium text-slate-800 dark:text-slate-200'
-                      : 'text-center tabular-nums text-slate-700 dark:text-slate-300'
+                      ? 'font-medium text-[var(--ink)]'
+                      : 'text-center tabular-nums text-[var(--ink-muted)]'
                   }`}
                 >
                   {cell}

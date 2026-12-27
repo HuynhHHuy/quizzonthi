@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  AlertTriangle,
   ChevronLeft,
   ChevronRight,
   Clock,
   Flag,
   LayoutGrid,
-  Send,
   X,
 } from 'lucide-react';
 import type { ActiveMockSession } from '../types/exam';
@@ -28,10 +26,8 @@ export function MockExamView({
 }: MockExamViewProps) {
   const [showConfirm, setShowConfirm] = useState(false);
   const [showMobilePalette, setShowMobilePalette] = useState(false);
-  // Active index across unified list [mcq..., tf...] for mobile step-by-step view
   const [mobileIndex, setMobileIndex] = useState(0);
 
-  // Countdown timer synced to parent/localStorage
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (session.remainingSeconds <= 1) {
@@ -99,7 +95,6 @@ export function MockExamView({
   const jumpToIndex = (unifiedIdx: number, domId: string) => {
     setMobileIndex(unifiedIdx);
     setShowMobilePalette(false);
-    // On desktop, smooth scroll to the question card
     const el = document.getElementById(domId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -116,22 +111,20 @@ export function MockExamView({
       <article
         id={`mock-mcq-${idx}`}
         key={q.id}
-        className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-5"
+        className="rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4 sm:p-6"
       >
-        <div className="flex items-start justify-between gap-2.5">
-          <div className="text-[15px] leading-relaxed text-slate-900 dark:text-slate-100 sm:text-base">
-            <span className="mr-2 inline-block rounded-lg bg-blue-100 px-2 py-0.5 text-xs font-extrabold text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">
-              Câu {idx + 1}
-            </span>
-            <span className="font-semibold">{q.prompt}</span>
+        <div className="flex items-start justify-between gap-3">
+          <div className="max-w-[66ch] text-[15px] leading-relaxed text-[var(--ink)] sm:text-base">
+            <span className="mr-2 font-semibold text-[var(--accent)]">Câu {idx + 1}.</span>
+            <span className="font-medium">{q.prompt}</span>
           </div>
           <button
             onClick={() => toggleFlag(q.id)}
-            aria-label="Gắn cờ xem lại"
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition active:scale-90 ${
+            aria-label="Đánh dấu xem lại"
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
               flagged
-                ? 'bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400'
-                : 'text-slate-400 hover:bg-slate-100 hover:text-amber-500 dark:hover:bg-slate-800'
+                ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
+                : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
             }`}
           >
             <Flag className={`h-4 w-4 ${flagged ? 'fill-current' : ''}`} />
@@ -149,17 +142,17 @@ export function MockExamView({
               <button
                 key={opt.label}
                 onClick={() => selectMcq(q.id, opt.label)}
-                className={`flex min-h-[52px] items-start gap-3 rounded-xl border p-3.5 text-left text-sm transition active:scale-[0.99] ${
+                className={`flex min-h-[52px] items-start gap-3 rounded-lg border p-3.5 text-left text-sm transition active:scale-[0.99] ${
                   isPicked
-                    ? 'border-blue-600 bg-blue-50 text-blue-950 ring-2 ring-blue-500/20 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
-                    : 'border-slate-200 bg-slate-50/70 text-slate-800 hover:border-blue-300 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200'
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--ink)]'
+                    : 'border-[var(--line)] bg-[var(--paper)] text-[var(--ink)] hover:border-[var(--accent)]'
                 }`}
               >
                 <span
-                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold ${
+                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${
                     isPicked
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white text-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                      ? 'bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                      : 'border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink)]'
                   }`}
                 >
                   {opt.label}
@@ -181,22 +174,20 @@ export function MockExamView({
       <article
         id={`mock-tf-${idx}`}
         key={q.id}
-        className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-5"
+        className="rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4 sm:p-6"
       >
-        <div className="flex items-start justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-lg bg-indigo-100 px-2.5 py-1 text-xs font-extrabold text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
-              Phần II — Câu {idx + 1}
-            </span>
-            <span className="text-sm font-bold text-slate-900 dark:text-white">{q.prompt}</span>
+        <div className="flex items-start justify-between gap-3">
+          <div className="text-[15px] font-semibold text-[var(--ink)] sm:text-base">
+            <span className="mr-2 text-[var(--accent)]">Phần II · Câu {idx + 1}.</span>
+            {q.prompt}
           </div>
           <button
             onClick={() => toggleFlag(q.id)}
-            aria-label="Gắn cờ xem lại"
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition active:scale-90 ${
+            aria-label="Đánh dấu xem lại"
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
               flagged
-                ? 'bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400'
-                : 'text-slate-400 hover:bg-slate-100 hover:text-amber-500 dark:hover:bg-slate-800'
+                ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
+                : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
             }`}
           >
             <Flag className={`h-4 w-4 ${flagged ? 'fill-current' : ''}`} />
@@ -204,7 +195,7 @@ export function MockExamView({
         </div>
 
         {q.passage.length > 0 && (
-          <div className="mt-3 rounded-xl border-l-4 border-indigo-500 bg-slate-50 p-3.5 text-xs italic leading-relaxed text-slate-700 dark:bg-slate-800/70 dark:text-slate-300 sm:text-sm">
+          <div className="mt-3 rounded-lg border-l-2 border-[var(--accent)] bg-[var(--paper)] p-3.5 text-sm leading-relaxed text-[var(--ink-muted)]">
             {q.passage.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -217,12 +208,10 @@ export function MockExamView({
             return (
               <div
                 key={st.label}
-                className="rounded-xl border border-slate-200 p-3.5 dark:border-slate-700/80"
+                className="rounded-lg border border-[var(--line)] bg-[var(--paper)]/50 p-3.5"
               >
-                <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-200">
-                  <span className="mr-1.5 font-extrabold uppercase text-indigo-600 dark:text-indigo-400">
-                    {st.label})
-                  </span>
+                <p className="text-sm leading-relaxed text-[var(--ink)]">
+                  <span className="mr-1.5 font-semibold text-[var(--accent)]">{st.label})</span>
                   {st.text}
                 </p>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:justify-end">
@@ -235,10 +224,10 @@ export function MockExamView({
                       <button
                         key={btn.label}
                         onClick={() => selectTf(q.id, st.label, btn.val)}
-                        className={`h-11 rounded-xl border px-4 text-xs font-bold transition active:scale-95 sm:h-9 sm:min-w-[78px] ${
+                        className={`h-11 rounded-lg border px-4 text-sm font-medium transition active:scale-95 sm:h-9 sm:min-w-[80px] ${
                           isPicked
-                            ? 'border-indigo-600 bg-indigo-600 text-white'
-                            : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                            ? 'border-[var(--accent)] bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                            : 'border-[var(--line)] bg-[var(--sheet)] text-[var(--ink)] hover:border-[var(--accent)]'
                         }`}
                       >
                         {btn.label}
@@ -256,21 +245,18 @@ export function MockExamView({
 
   const renderPalette = () => (
     <div className="space-y-4">
-      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+      <div className="flex items-center justify-between text-xs text-[var(--ink-muted)] tabular-nums">
         <span>
-          Đã làm: <strong className="text-slate-900 dark:text-white">{answeredTotal}</strong>/
-          {totalItems}
+          Đã làm <strong className="text-[var(--ink)]">{answeredTotal}</strong> / {totalItems}
         </span>
         <span>
-          Gắn cờ: <strong className="text-amber-600">{session.flaggedIds.length}</strong>
+          Xem lại <strong className="text-[var(--warn)]">{session.flaggedIds.length}</strong>
         </span>
       </div>
 
       {session.mcqQuestions.length > 0 && (
         <div>
-          <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Phần I — Trắc nghiệm
-          </div>
+          <p className="mb-2 text-xs font-medium text-[var(--ink-muted)]">Phần I · Trắc nghiệm</p>
           <div className="grid grid-cols-6 gap-1.5 lg:grid-cols-5">
             {session.mcqQuestions.map((q, idx) => {
               const done = Boolean(session.mcqAnswers[q.id]);
@@ -280,15 +266,15 @@ export function MockExamView({
                 <button
                   key={q.id}
                   onClick={() => jumpToIndex(idx, `mock-mcq-${idx}`)}
-                  className={`relative flex h-10 items-center justify-center rounded-xl border text-xs font-bold transition active:scale-95 lg:h-9 lg:rounded-lg ${
+                  className={`relative flex h-10 items-center justify-center rounded-lg border text-xs font-semibold tabular-nums transition active:scale-95 lg:h-9 ${
                     done
-                      ? 'border-blue-600 bg-blue-600 text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                  } ${isCurrent ? 'ring-2 ring-amber-400 lg:ring-0' : ''}`}
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                      : 'border-[var(--line)] bg-[var(--paper)] text-[var(--ink)]'
+                  } ${isCurrent ? 'ring-2 ring-[var(--warn)] lg:ring-0' : ''}`}
                 >
                   {idx + 1}
                   {flagged && (
-                    <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-900" />
+                    <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[var(--warn)] ring-2 ring-[var(--sheet)]" />
                   )}
                 </button>
               );
@@ -299,9 +285,7 @@ export function MockExamView({
 
       {session.tfQuestions.length > 0 && (
         <div>
-          <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Phần II — Đúng / Sai
-          </div>
+          <p className="mb-2 text-xs font-medium text-[var(--ink-muted)]">Phần II · Đúng – Sai</p>
           <div className="grid grid-cols-4 gap-1.5">
             {session.tfQuestions.map((q, idx) => {
               const unifiedIdx = session.mcqQuestions.length + idx;
@@ -314,17 +298,17 @@ export function MockExamView({
                 <button
                   key={q.id}
                   onClick={() => jumpToIndex(unifiedIdx, `mock-tf-${idx}`)}
-                  className={`relative flex h-10 items-center justify-center rounded-xl border text-xs font-bold transition active:scale-95 lg:h-9 lg:rounded-lg ${
+                  className={`relative flex h-10 items-center justify-center rounded-lg border text-xs font-semibold transition active:scale-95 lg:h-9 ${
                     full
-                      ? 'border-indigo-600 bg-indigo-600 text-white'
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-white dark:text-[#0e141f]'
                       : count > 0
-                        ? 'border-indigo-400 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200'
-                        : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                  } ${isCurrent ? 'ring-2 ring-amber-400 lg:ring-0' : ''}`}
+                        ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                        : 'border-[var(--line)] bg-[var(--paper)] text-[var(--ink)]'
+                  } ${isCurrent ? 'ring-2 ring-[var(--warn)] lg:ring-0' : ''}`}
                 >
                   C{idx + 1}
                   {flagged && (
-                    <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-900" />
+                    <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[var(--warn)] ring-2 ring-[var(--sheet)]" />
                   )}
                 </button>
               );
@@ -333,22 +317,18 @@ export function MockExamView({
         </div>
       )}
 
-      <div className="border-t border-slate-100 pt-3 dark:border-slate-800">
+      <div className="space-y-2 border-t border-[var(--line)] pt-3">
         <button
           onClick={() => {
             setShowMobilePalette(false);
             setShowConfirm(true);
           }}
-          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 text-sm font-bold text-white shadow-sm transition active:scale-[0.98] hover:bg-blue-800"
+          className="ts-button w-full text-sm"
         >
-          <Send className="h-4 w-4" />
           Nộp bài thi
         </button>
-        <button
-          onClick={onExit}
-          className="mt-2 h-10 w-full rounded-xl border border-slate-200 px-4 text-xs font-semibold text-slate-600 transition active:scale-[0.98] hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
-        >
-          Tạm thoát (tự lưu tiến độ)
+        <button onClick={onExit} className="ts-button-secondary w-full text-sm">
+          Tạm thoát và lưu bài
         </button>
       </div>
     </div>
@@ -358,50 +338,46 @@ export function MockExamView({
 
   return (
     <div className="min-h-screen pb-24 lg:pb-16">
-      {/* Sticky Exam Status Bar + Progress Bar */}
-      <div className="sticky top-14 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 sm:top-16">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-6">
-          <div className="flex items-center gap-2.5">
+      {/* Sticky Exam Status Bar */}
+      <div className="sticky top-14 z-20 border-b border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-sm sm:top-16">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+          <div className="flex items-center gap-3 tabular-nums">
             <div
-              className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-extrabold tabular-nums sm:px-3 sm:text-sm ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-semibold ${
                 isLowTime
-                  ? 'animate-pulse bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300'
-                  : 'bg-blue-50 text-blue-800 dark:bg-blue-950/70 dark:text-blue-200'
+                  ? 'bg-[var(--err-soft)] text-[var(--err)]'
+                  : 'bg-[var(--sheet)] border border-[var(--line)] text-[var(--ink)]'
               }`}
             >
-              <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              <Clock className="h-4 w-4" />
               {formatDuration(session.remainingSeconds)}
             </div>
-            <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
-              {answeredTotal}/{totalItems} câu
+            <span className="text-xs font-medium text-[var(--ink-muted)] sm:text-sm">
+              {answeredTotal} / {totalItems} câu
             </span>
           </div>
 
           <button
             onClick={() => setShowConfirm(true)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-blue-700 px-3.5 text-xs font-bold text-white shadow-xs transition active:scale-95 hover:bg-blue-800 sm:h-10 sm:px-4 sm:text-sm"
+            className="ts-button min-h-[2.25rem] px-4 py-1.5 text-sm"
           >
-            <Send className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             Nộp bài
           </button>
         </div>
 
-        {/* Visual Progress Line */}
-        <div className="h-1 w-full bg-slate-100 dark:bg-slate-800">
+        <div className="h-0.5 w-full bg-[var(--line)]">
           <div
-            className="h-full bg-blue-600 transition-all duration-300"
+            className="h-full bg-[var(--accent)] transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
       </div>
 
-      {/* MOBILE VIEW (< lg): Focused Single-Question Card */}
-      <div className="mx-auto max-w-2xl px-3.5 pt-4 lg:hidden">
-        <div className="mb-3 flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+      {/* MOBILE VIEW (< lg): Single-question focused sheet */}
+      <div className="mx-auto max-w-2xl px-4 pt-4 lg:hidden">
+        <div className="mb-2.5 flex items-center justify-between text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+          <span>{isMobileOnMcq ? 'Phần I · Trắc nghiệm' : 'Phần II · Đúng – Sai'}</span>
           <span>
-            {isMobileOnMcq ? 'PHẦN I. TRẮC NGHIỆM' : 'PHẦN II. ĐÚNG – SAI'}
-          </span>
-          <span className="tabular-nums">
             {safeMobileIndex + 1} / {totalItems}
           </span>
         </div>
@@ -414,41 +390,38 @@ export function MockExamView({
             )}
       </div>
 
-      {/* DESKTOP VIEW (lg+): Full Scrollable 2-Column Layout */}
-      <div className="mx-auto hidden max-w-5xl gap-6 px-6 pt-6 lg:grid lg:grid-cols-[1fr_270px]">
+      {/* DESKTOP VIEW (lg+): 2-column document + navigator */}
+      <div className="mx-auto hidden max-w-5xl gap-6 px-6 pt-6 lg:grid lg:grid-cols-[1fr_260px]">
         <div className="space-y-6">
           {session.mcqQuestions.length > 0 && (
             <section className="space-y-4">
-              <div className="rounded-2xl bg-blue-50 px-4 py-3 text-sm font-extrabold text-blue-900 dark:bg-blue-950/50 dark:text-blue-200">
-                PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN ({session.mcqQuestions.length} câu)
-              </div>
+              <h2 className="text-sm font-semibold text-[var(--ink-muted)]">
+                Phần I · Trắc nghiệm nhiều lựa chọn ({session.mcqQuestions.length} câu)
+              </h2>
               {session.mcqQuestions.map((q, idx) => renderMcqArticle(q, idx))}
             </section>
           )}
 
           {session.tfQuestions.length > 0 && (
             <section className="space-y-4">
-              <div className="rounded-2xl bg-indigo-50 px-4 py-3 text-sm font-extrabold text-indigo-900 dark:bg-indigo-950/50 dark:text-indigo-200">
-                PHẦN II. TRẮC NGHIỆM ĐÚNG – SAI ({session.tfQuestions.length} câu — Thang điểm lũy
-                tiến GDPT 2018)
-              </div>
+              <h2 className="text-sm font-semibold text-[var(--ink-muted)]">
+                Phần II · Trắc nghiệm Đúng – Sai ({session.tfQuestions.length} câu)
+              </h2>
               {session.tfQuestions.map((q, idx) => renderTfArticle(q, idx))}
             </section>
           )}
         </div>
 
         <aside>
-          <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">
-              Bảng câu hỏi
-            </h3>
+          <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4">
+            <h3 className="mb-3 text-sm font-semibold text-[var(--ink)]">Bảng câu hỏi</h3>
             {renderPalette()}
           </div>
         </aside>
       </div>
 
       {/* MOBILE Fixed Bottom Thumb Navigation Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3.5 pt-2.5 shadow-lg backdrop-blur-md pb-safe dark:border-slate-800 dark:bg-slate-900/95 lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--line)] bg-[var(--paper)]/95 px-4 pt-2.5 backdrop-blur-sm pb-safe lg:hidden">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-2">
           <button
             disabled={safeMobileIndex === 0}
@@ -456,7 +429,7 @@ export function MockExamView({
               setMobileIndex((i) => Math.max(0, i - 1));
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="inline-flex h-11 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs font-bold text-slate-700 transition active:scale-95 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="ts-button-secondary px-3 text-sm"
           >
             <ChevronLeft className="h-4 w-4" />
             Trước
@@ -464,9 +437,9 @@ export function MockExamView({
 
           <button
             onClick={() => setShowMobilePalette(true)}
-            className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-extrabold text-slate-800 transition active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            className="ts-button-secondary flex-1 text-sm tabular-nums"
           >
-            <LayoutGrid className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <LayoutGrid className="h-4 w-4 text-[var(--ink-muted)]" />
             Bảng câu ({answeredTotal}/{totalItems})
           </button>
 
@@ -476,7 +449,7 @@ export function MockExamView({
               setMobileIndex((i) => Math.min(totalItems - 1, i + 1));
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="inline-flex h-11 items-center justify-center gap-1 rounded-xl bg-blue-700 px-3.5 text-xs font-bold text-white shadow-xs transition active:scale-95 disabled:opacity-40 hover:bg-blue-800"
+            className="ts-button px-3 text-sm"
           >
             Tiếp
             <ChevronRight className="h-4 w-4" />
@@ -487,21 +460,20 @@ export function MockExamView({
       {/* Mobile Palette Bottom Sheet */}
       {showMobilePalette && (
         <div
-          className="fixed inset-0 z-40 flex items-end bg-slate-950/55 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 flex items-end bg-black/45 lg:hidden"
           onClick={() => setShowMobilePalette(false)}
         >
           <div
-            className="max-h-[82vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 pb-safe dark:bg-slate-900"
+            className="max-h-[82vh] w-full overflow-y-auto rounded-t-2xl border-t border-[var(--line)] bg-[var(--sheet)] p-5 pb-safe"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-slate-200 dark:bg-slate-700" />
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--line)]" />
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
-                Bảng câu hỏi
-              </h3>
+              <h3 className="text-base font-semibold text-[var(--ink)]">Bảng câu hỏi</h3>
               <button
                 onClick={() => setShowMobilePalette(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                aria-label="Đóng bảng câu hỏi"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -511,42 +483,26 @@ export function MockExamView({
         </div>
       )}
 
-      {/* Submit Confirmation Modal */}
+      {/* Submit Confirmation Dialog */}
       {showConfirm && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 p-3 backdrop-blur-xs sm:items-center sm:p-4">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-700 dark:bg-slate-900 sm:rounded-2xl sm:p-6">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">
-                <AlertTriangle className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                  Xác nhận nộp bài?
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Còn lại: {formatDuration(session.remainingSeconds)}
-                </p>
-              </div>
-            </div>
-
-            <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
-              Bạn đã hoàn thành{' '}
-              <strong className="text-slate-900 dark:text-white">
-                {answeredTotal}/{totalItems}
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-3 sm:items-center sm:p-4">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--line)] bg-[var(--sheet)] p-5 shadow-xl sm:p-6">
+            <h3 className="text-base font-semibold text-[var(--ink)]">Xác nhận nộp bài?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+              Bạn đã làm{' '}
+              <strong className="text-[var(--ink)]">
+                {answeredTotal} / {totalItems}
               </strong>{' '}
-              câu hỏi.
+              câu hỏi (còn {formatDuration(session.remainingSeconds)}).
               {answeredTotal < totalItems && (
-                <span className="mt-1 block font-semibold text-amber-600 dark:text-amber-400">
-                  Vẫn còn {totalItems - answeredTotal} câu chưa hoàn thành đủ đáp án!
+                <span className="mt-1 block text-[var(--warn)]">
+                  Còn {totalItems - answeredTotal} câu chưa chọn đủ đáp án.
                 </span>
               )}
             </p>
 
             <div className="mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:justify-end">
-              <button
-                onClick={() => setShowConfirm(false)}
-                className="h-11 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-slate-700 active:scale-95 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-              >
+              <button onClick={() => setShowConfirm(false)} className="ts-button-secondary text-sm">
                 Kiểm tra lại
               </button>
               <button
@@ -554,7 +510,7 @@ export function MockExamView({
                   setShowConfirm(false);
                   onSubmit(session);
                 }}
-                className="h-11 rounded-xl bg-blue-700 px-5 text-sm font-bold text-white active:scale-95 hover:bg-blue-800"
+                className="ts-button text-sm"
               >
                 Nộp bài ngay
               </button>

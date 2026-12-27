@@ -169,7 +169,7 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
       <Navbar
         theme={theme}
         onToggleTheme={handleToggleTheme}
@@ -285,13 +285,11 @@ export function App() {
       )}
 
       {view.type !== 'practice' && view.type !== 'mock' && (
-        <footer className="mt-10 border-t border-slate-200/80 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          <p className="font-semibold text-slate-700 dark:text-slate-300">
-            Cổng Ôn Thi Cuối Kì Khối 10 — Trường THPT Cái Bè
+        <footer className="mt-12 border-t border-[var(--line)] py-6 text-center text-xs text-[var(--ink-muted)]">
+          <p className="font-medium text-[var(--ink)]">
+            Trường THPT Cái Bè · Ôn thi cuối kì Khối 10
           </p>
-          <p className="mt-1">
-            Tiến độ học tập được lưu trực tiếp trên trình duyệt • Không cần tài khoản
-          </p>
+          <p className="mt-1">Dữ liệu ôn tập lưu trực tiếp trên trình duyệt</p>
         </footer>
       )}
     </div>

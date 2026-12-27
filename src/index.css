@@ -2,6 +2,42 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --paper: #f7f5f0;
+  --sheet: #ffffff;
+  --sheet-subtle: #f1eee7;
+  --ink: #18191c;
+  --ink-muted: #5c5e66;
+  --line: #e4e0d7;
+  --accent: #1b437a;
+  --accent-hover: #14335e;
+  --accent-soft: #eaf0f8;
+  --ok: #1f6e4a;
+  --ok-soft: #eaf5ef;
+  --err: #b83227;
+  --err-soft: #fbeeed;
+  --warn: #9a5b13;
+  --warn-soft: #fdf4e7;
+}
+
+.dark {
+  --paper: #141517;
+  --sheet: #1c1e22;
+  --sheet-subtle: #24272c;
+  --ink: #efece6;
+  --ink-muted: #9b9ea6;
+  --line: #2d3038;
+  --accent: #5d90d6;
+  --accent-hover: #74a3e3;
+  --accent-soft: #1d2838;
+  --ok: #4cb782;
+  --ok-soft: #162920;
+  --err: #e56b61;
+  --err-soft: #2e1b1a;
+  --warn: #e0a04f;
+  --warn-soft: #2b2318;
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
@@ -10,6 +46,8 @@
 
   body {
     font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
     overscroll-behavior-y: none;
   }
 
@@ -19,6 +57,77 @@
   label {
     touch-action: manipulation;
   }
+}
+
+/* Taste Skill .ts-button primary control */
+.ts-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: 0.625rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  transition: background-color 140ms ease, transform 100ms ease, opacity 140ms ease;
+  cursor: pointer;
+}
+
+.dark .ts-button {
+  color: #0e141f;
+}
+
+.ts-button:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.ts-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.ts-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ts-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ts-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--line);
+  background-color: var(--sheet);
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+  cursor: pointer;
+}
+
+.ts-button-secondary:hover:not(:disabled) {
+  background-color: var(--sheet-subtle);
+}
+
+.ts-button-secondary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.ts-button-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .pb-safe {
@@ -33,18 +142,12 @@
   scrollbar-width: none;
 }
 
-/* Custom scrollbar for desktop navigator */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgb(148 163 184 / 0.4);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(100 116 139 / 0.6);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

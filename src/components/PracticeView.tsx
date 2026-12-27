@@ -1,18 +1,12 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowLeft,
-  Calculator,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Eye,
-  EyeOff,
-  HelpCircle,
   Layers,
   List,
   RotateCcw,
   Star,
-  XCircle,
 } from 'lucide-react';
 import type { Exam, McqQuestion, Subject, TrueFalseQuestion } from '../types/exam';
 import { DataTable } from './DataTable';
@@ -116,9 +110,9 @@ export function PracticeView({
 
   const modeTitle =
     filter === 'wrong'
-      ? 'Ôn lại câu sai'
+      ? 'Ôn câu làm sai'
       : filter === 'bookmarks'
-        ? 'Câu đánh dấu sao'
+        ? 'Câu đã lưu'
         : 'Ôn tập tự do';
 
   const mcqAnsweredCount = mcqList.filter((q) => mcqSelected[q.id]).length;
@@ -141,22 +135,20 @@ export function PracticeView({
     return (
       <article
         key={q.id}
-        className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-5"
+        className="rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4 sm:p-6"
       >
-        <div className="flex items-start justify-between gap-2.5">
-          <div className="text-[15px] leading-relaxed text-slate-900 dark:text-slate-100 sm:text-base">
-            <span className="mr-2 inline-block rounded-lg bg-blue-100 px-2 py-0.5 text-xs font-extrabold text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">
-              Câu {q.number}
-            </span>
-            <span className="font-semibold">{q.prompt}</span>
+        <div className="flex items-start justify-between gap-3">
+          <div className="max-w-[66ch] text-[15px] leading-relaxed text-[var(--ink)] sm:text-base">
+            <span className="mr-2 font-semibold text-[var(--accent)]">Câu {q.number}.</span>
+            <span className="font-medium">{q.prompt}</span>
           </div>
           <button
             onClick={() => onToggleBookmark(q.id)}
-            aria-label={isBookmarked ? 'Bỏ đánh dấu' : 'Đánh dấu câu cần nhớ'}
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition active:scale-90 ${
+            aria-label={isBookmarked ? 'Bỏ lưu câu hỏi' : 'Lưu câu hỏi'}
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
               isBookmarked
-                ? 'bg-amber-100 text-amber-500 dark:bg-amber-950/60'
-                : 'text-slate-400 hover:bg-slate-100 hover:text-amber-500 dark:hover:bg-slate-800'
+                ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
+                : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
             }`}
           >
             <Star className={`h-4 w-4 ${isBookmarked ? 'fill-current' : ''}`} />
@@ -167,25 +159,21 @@ export function PracticeView({
           <DataTable key={idx} rows={tbl} />
         ))}
 
-        {/* Mobile: single column tall touch buttons; Tablet+: 2 columns */}
         <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {q.options.map((opt) => {
             const isThisChosen = chosen === opt.label;
             const isThisCorrect = q.answer === opt.label;
 
-            let btnStyle =
-              'border-slate-200 bg-slate-50/70 text-slate-800 hover:border-blue-400 hover:bg-blue-50/40 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-blue-500';
+            let cls =
+              'border-[var(--line)] bg-[var(--paper)] text-[var(--ink)] hover:border-[var(--accent)]';
 
             if (isAnswered) {
               if (isThisCorrect) {
-                btnStyle =
-                  'border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-100';
+                cls = 'border-[var(--ok)] bg-[var(--ok-soft)] text-[var(--ink)]';
               } else if (isThisChosen && !isThisCorrect) {
-                btnStyle =
-                  'border-rose-500 bg-rose-50 text-rose-950 dark:border-rose-500 dark:bg-rose-950/50 dark:text-rose-100';
+                cls = 'border-[var(--err)] bg-[var(--err-soft)] text-[var(--ink)]';
               } else {
-                btnStyle =
-                  'border-slate-200 bg-white opacity-55 dark:border-slate-800 dark:bg-slate-900';
+                cls = 'border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)] opacity-60';
               }
             }
 
@@ -193,9 +181,9 @@ export function PracticeView({
               <button
                 key={opt.label}
                 onClick={() => handleChooseMcq(q.id, opt.label, q.answer)}
-                className={`flex min-h-[52px] items-start gap-3 rounded-xl border p-3.5 text-left text-sm transition active:scale-[0.99] ${btnStyle}`}
+                className={`flex min-h-[52px] items-start gap-3 rounded-lg border p-3.5 text-left text-sm transition active:scale-[0.99] ${cls}`}
               >
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white/90 text-xs font-extrabold shadow-2xs dark:bg-slate-900/80">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--line)] bg-[var(--sheet)] text-xs font-semibold text-[var(--ink)]">
                   {opt.label}
                 </span>
                 <span className="leading-snug">{opt.text}</span>
@@ -206,23 +194,16 @@ export function PracticeView({
 
         {isAnswered && q.answer && (
           <div
-            className={`mt-4 flex items-start gap-2.5 rounded-xl p-3.5 text-xs leading-relaxed sm:text-sm ${
+            className={`mt-4 rounded-lg border-l-2 p-3.5 text-sm leading-relaxed ${
               isCorrect
-                ? 'bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200'
-                : 'bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200'
+                ? 'border-[var(--ok)] bg-[var(--ok-soft)] text-[var(--ink)]'
+                : 'border-[var(--err)] bg-[var(--err-soft)] text-[var(--ink)]'
             }`}
           >
-            {isCorrect ? (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-            ) : (
-              <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
-            )}
-            <div>
-              <span className="font-bold">
-                {isCorrect ? 'Chính xác!' : `Chưa đúng — Đáp án đúng là ${q.answer}.`}
-              </span>{' '}
-              {q.explanation && <span>{q.explanation}</span>}
-            </div>
+            <span className="font-semibold">
+              {isCorrect ? 'Đúng.' : `Chưa đúng — Đáp án là ${q.answer}.`}
+            </span>{' '}
+            {q.explanation && <span className="text-[var(--ink-muted)]">{q.explanation}</span>}
           </div>
         )}
       </article>
@@ -236,22 +217,20 @@ export function PracticeView({
     return (
       <article
         key={q.id}
-        className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-5"
+        className="rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4 sm:p-6"
       >
-        <div className="flex items-start justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-lg bg-indigo-100 px-2.5 py-1 text-xs font-extrabold text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
-              Câu {q.number}
-            </span>
-            <span className="text-sm font-bold text-slate-900 dark:text-white">{q.prompt}</span>
+        <div className="flex items-start justify-between gap-3">
+          <div className="text-[15px] font-semibold text-[var(--ink)] sm:text-base">
+            <span className="mr-2 text-[var(--accent)]">Câu {q.number}.</span>
+            {q.prompt}
           </div>
           <button
             onClick={() => onToggleBookmark(q.id)}
-            aria-label={isBookmarked ? 'Bỏ đánh dấu' : 'Đánh dấu câu cần nhớ'}
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition active:scale-90 ${
+            aria-label={isBookmarked ? 'Bỏ lưu câu hỏi' : 'Lưu câu hỏi'}
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
               isBookmarked
-                ? 'bg-amber-100 text-amber-500 dark:bg-amber-950/60'
-                : 'text-slate-400 hover:bg-slate-100 hover:text-amber-500 dark:hover:bg-slate-800'
+                ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
+                : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
             }`}
           >
             <Star className={`h-4 w-4 ${isBookmarked ? 'fill-current' : ''}`} />
@@ -259,7 +238,7 @@ export function PracticeView({
         </div>
 
         {q.passage.length > 0 && (
-          <div className="mt-3 rounded-xl border-l-4 border-indigo-500 bg-slate-50 p-3.5 text-xs italic leading-relaxed text-slate-700 dark:bg-slate-800/70 dark:text-slate-300 sm:text-sm">
+          <div className="mt-3 rounded-lg border-l-2 border-[var(--accent)] bg-[var(--paper)] p-3.5 text-sm leading-relaxed text-[var(--ink-muted)]">
             {q.passage.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -275,16 +254,13 @@ export function PracticeView({
             return (
               <div
                 key={st.label}
-                className="rounded-xl border border-slate-200 p-3.5 dark:border-slate-700/80"
+                className="rounded-lg border border-[var(--line)] bg-[var(--paper)]/50 p-3.5"
               >
-                <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-200">
-                  <span className="mr-1.5 font-extrabold uppercase text-indigo-600 dark:text-indigo-400">
-                    {st.label})
-                  </span>
+                <p className="text-sm leading-relaxed text-[var(--ink)]">
+                  <span className="mr-1.5 font-semibold text-[var(--accent)]">{st.label})</span>
                   {st.text}
                 </p>
 
-                {/* Full-width 2-col buttons on mobile for zero mis-taps */}
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:justify-end">
                   {[
                     { label: 'Đúng', val: true },
@@ -292,12 +268,12 @@ export function PracticeView({
                   ].map((btn) => {
                     const isPicked = chosen === btn.val;
                     let cls =
-                      'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200';
+                      'border-[var(--line)] bg-[var(--sheet)] text-[var(--ink)] hover:border-[var(--accent)]';
                     if (answered) {
                       if (st.answer === btn.val) {
-                        cls = 'border-emerald-500 bg-emerald-500 text-white font-bold';
+                        cls = 'border-[var(--ok)] bg-[var(--ok)] text-white font-semibold';
                       } else if (isPicked && st.answer !== btn.val) {
-                        cls = 'border-rose-500 bg-rose-500 text-white font-bold';
+                        cls = 'border-[var(--err)] bg-[var(--err)] text-white font-semibold';
                       }
                     }
 
@@ -307,7 +283,7 @@ export function PracticeView({
                         onClick={() =>
                           handleChooseTf(q.id, st.label, btn.val, st.answer, q.statements)
                         }
-                        className={`h-11 rounded-xl border px-4 text-xs font-bold transition active:scale-95 sm:h-9 sm:min-w-[78px] ${cls}`}
+                        className={`h-11 rounded-lg border px-4 text-sm font-medium transition active:scale-95 sm:h-9 sm:min-w-[80px] ${cls}`}
                       >
                         {btn.label}
                       </button>
@@ -317,10 +293,10 @@ export function PracticeView({
 
                 {answered && st.explanation && (
                   <p
-                    className={`mt-2.5 rounded-lg px-3 py-2 text-xs leading-relaxed ${
+                    className={`mt-2.5 rounded-lg border-l-2 px-3 py-2 text-xs leading-relaxed ${
                       correct
-                        ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
-                        : 'bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300'
+                        ? 'border-[var(--ok)] bg-[var(--ok-soft)] text-[var(--ink)]'
+                        : 'border-[var(--err)] bg-[var(--err-soft)] text-[var(--ink)]'
                     }`}
                   >
                     {st.explanation}
@@ -336,29 +312,29 @@ export function PracticeView({
 
   return (
     <div className={showBottomNav ? 'pb-24' : 'pb-10'}>
-      {/* Sticky Compact Mobile Sub-Header */}
-      <div className="sticky top-14 z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 sm:top-16">
-        <div className="mx-auto max-w-4xl px-3.5 py-2.5 sm:px-6">
+      {/* Sticky Sub-Header */}
+      <div className="sticky top-14 z-20 border-b border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-sm sm:top-16">
+        <div className="mx-auto max-w-4xl px-4 py-2.5 sm:px-6">
           <div className="flex items-center justify-between gap-2">
             <button
               onClick={onBack}
-              className="inline-flex h-9 items-center gap-1 text-xs font-bold text-slate-700 active:opacity-70 dark:text-slate-300 sm:text-sm"
+              className="inline-flex h-9 min-w-0 items-center gap-1.5 text-sm font-medium text-[var(--ink)] active:opacity-70"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
               <span className="truncate">
-                {modeTitle} • {subject.shortName}
+                {modeTitle} · {subject.shortName}
               </span>
             </button>
 
             <div className="flex shrink-0 items-center gap-1.5">
               {(activeTab === 'mcq' || activeTab === 'tf') && (
-                <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+                <div className="inline-flex rounded-lg border border-[var(--line)] bg-[var(--sheet)] p-0.5">
                   <button
                     onClick={() => setViewMode('card')}
-                    className={`inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[11px] font-bold transition ${
+                    className={`inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-xs font-medium transition ${
                       viewMode === 'card'
-                        ? 'bg-white text-blue-700 shadow-2xs dark:bg-slate-700 dark:text-white'
-                        : 'text-slate-500 dark:text-slate-400'
+                        ? 'bg-[var(--sheet-subtle)] text-[var(--ink)]'
+                        : 'text-[var(--ink-muted)]'
                     }`}
                   >
                     <Layers className="h-3.5 w-3.5" />
@@ -366,10 +342,10 @@ export function PracticeView({
                   </button>
                   <button
                     onClick={() => setViewMode('list')}
-                    className={`inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[11px] font-bold transition ${
+                    className={`inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-xs font-medium transition ${
                       viewMode === 'list'
-                        ? 'bg-white text-blue-700 shadow-2xs dark:bg-slate-700 dark:text-white'
-                        : 'text-slate-500 dark:text-slate-400'
+                        ? 'bg-[var(--sheet-subtle)] text-[var(--ink)]'
+                        : 'text-[var(--ink-muted)]'
                     }`}
                   >
                     <List className="h-3.5 w-3.5" />
@@ -382,7 +358,8 @@ export function PracticeView({
                 <button
                   onClick={() => setMcqSelected({})}
                   title="Làm lại"
-                  className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  aria-label="Làm lại"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)] active:scale-95 hover:text-[var(--ink)]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
@@ -390,75 +367,74 @@ export function PracticeView({
             </div>
           </div>
 
-          {/* Horizontal Scrollable Part Pills */}
+          {/* Horizontal Part Tabs */}
           <div className="mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
             <button
               onClick={() => switchTab('mcq')}
-              className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                 activeTab === 'mcq'
-                  ? 'bg-blue-700 text-white shadow-2xs'
-                  : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                  ? 'bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                  : 'bg-[var(--sheet)] text-[var(--ink-muted)] border border-[var(--line)]'
               }`}
             >
-              P.I Trắc nghiệm ({mcqList.length})
+              Phần I · Trắc nghiệm ({mcqList.length})
             </button>
 
             <button
               onClick={() => switchTab('tf')}
-              className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                 activeTab === 'tf'
-                  ? 'bg-blue-700 text-white shadow-2xs'
-                  : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                  ? 'bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                  : 'bg-[var(--sheet)] text-[var(--ink-muted)] border border-[var(--line)]'
               }`}
             >
-              P.II Đúng–Sai ({tfList.length})
+              Phần II · Đúng–Sai ({tfList.length})
             </button>
 
             {filter === 'all' && (exam.formulas.length > 0 || exam.shortAnswer.length > 0) && (
               <button
                 onClick={() => switchTab('short')}
-                className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                   activeTab === 'short'
-                    ? 'bg-blue-700 text-white shadow-2xs'
-                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                    ? 'bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                    : 'bg-[var(--sheet)] text-[var(--ink-muted)] border border-[var(--line)]'
                 }`}
               >
-                P.III {exam.shortAnswer.length > 0 ? `Trả lời ngắn` : 'Công thức'}
+                Phần III · {exam.shortAnswer.length > 0 ? 'Trả lời ngắn' : 'Công thức'}
               </button>
             )}
 
             {(filter === 'all' || essayList.length > 0) && exam.essay.length > 0 && (
               <button
                 onClick={() => switchTab('essay')}
-                className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                   activeTab === 'essay'
-                    ? 'bg-blue-700 text-white shadow-2xs'
-                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                    ? 'bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                    : 'bg-[var(--sheet)] text-[var(--ink-muted)] border border-[var(--line)]'
                 }`}
               >
-                P.IV Tự luận ({essayList.length})
+                Phần IV · Tự luận ({essayList.length})
               </button>
             )}
           </div>
         </div>
       </div>
 
-      {/* Main Content */}
-      <main className="mx-auto max-w-4xl px-3.5 pt-4 sm:px-6 sm:pt-6">
+      {/* Content */}
+      <main className="mx-auto max-w-4xl px-4 pt-4 sm:px-6 sm:pt-6">
         {activeTab === 'mcq' && mcqAnsweredCount > 0 && (
-          <div className="mb-3 flex items-center justify-between rounded-xl bg-blue-50/80 px-3.5 py-2 text-xs font-bold text-blue-800 dark:bg-blue-950/50 dark:text-blue-200">
+          <div className="mb-3 flex items-center justify-between text-xs text-[var(--ink-muted)] tabular-nums">
             <span>Tiến độ Phần I</span>
-            <span>
-              Đúng {mcqCorrectCount}/{mcqAnsweredCount} câu đã làm
+            <span className="font-semibold text-[var(--ink)]">
+              Đúng {mcqCorrectCount} / {mcqAnsweredCount} câu đã làm
             </span>
           </div>
         )}
 
-        {/* PART I: MCQ */}
         {activeTab === 'mcq' && (
           <div className="space-y-4">
             {mcqList.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+              <div className="rounded-xl border border-dashed border-[var(--line)] p-8 text-center text-sm text-[var(--ink-muted)]">
                 Không có câu trắc nghiệm nào trong mục này.
               </div>
             ) : viewMode === 'card' ? (
@@ -469,11 +445,10 @@ export function PracticeView({
           </div>
         )}
 
-        {/* PART II: TRUE / FALSE */}
         {activeTab === 'tf' && (
           <div className="space-y-4">
             {tfList.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+              <div className="rounded-xl border border-dashed border-[var(--line)] p-8 text-center text-sm text-[var(--ink-muted)]">
                 Không có câu Đúng – Sai nào trong mục này.
               </div>
             ) : viewMode === 'card' ? (
@@ -484,7 +459,6 @@ export function PracticeView({
           </div>
         )}
 
-        {/* PART III: FORMULAS / SHORT ANSWER */}
         {activeTab === 'short' && (
           <div className="space-y-4">
             {exam.shortAnswer.length > 0 && (
@@ -499,11 +473,11 @@ export function PracticeView({
                   return (
                     <article
                       key={q.id}
-                      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-5"
+                      className="rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4 sm:p-5"
                     >
-                      <p className="text-sm font-semibold text-slate-900 dark:text-white sm:text-base">
-                        <span className="mr-2 rounded-lg bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                          Câu {q.number}
+                      <p className="text-sm font-medium text-[var(--ink)] sm:text-base">
+                        <span className="mr-2 font-semibold text-[var(--accent)]">
+                          Câu {q.number}.
                         </span>
                         {q.prompt}
                       </p>
@@ -514,12 +488,12 @@ export function PracticeView({
                           onChange={(e) =>
                             setShortInputs((prev) => ({ ...prev, [q.id]: e.target.value }))
                           }
-                          placeholder="Nhập kết quả..."
-                          className="h-11 flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white sm:max-w-[200px]"
+                          placeholder="Nhập kết quả"
+                          className="h-11 flex-1 rounded-lg border border-[var(--line)] bg-[var(--paper)] px-3 text-sm text-[var(--ink)] sm:max-w-[200px]"
                         />
                         <button
                           onClick={() => setShortChecked((prev) => ({ ...prev, [q.id]: true }))}
-                          className="h-11 rounded-xl bg-blue-700 px-4 text-xs font-bold text-white active:scale-95 hover:bg-blue-800"
+                          className="ts-button text-sm"
                         >
                           Kiểm tra
                         </button>
@@ -527,10 +501,10 @@ export function PracticeView({
                       {checked && (
                         <p
                           className={`mt-3 text-xs font-semibold ${
-                            isCorrect ? 'text-emerald-600' : 'text-rose-600'
+                            isCorrect ? 'text-[var(--ok)]' : 'text-[var(--err)]'
                           }`}
                         >
-                          {isCorrect ? 'Chính xác!' : `Đáp án đúng: ${q.answer}`} {q.explanation}
+                          {isCorrect ? 'Đúng.' : `Đáp án đúng: ${q.answer}.`} {q.explanation}
                         </p>
                       )}
                     </article>
@@ -540,29 +514,21 @@ export function PracticeView({
             )}
 
             {exam.formulas.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6">
-                <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400">
-                  <Calculator className="h-5 w-5 shrink-0" />
-                  <h2 className="text-sm font-bold text-slate-900 dark:text-white sm:text-base">
-                    Công thức &amp; dạng bài tập tính toán
-                  </h2>
-                </div>
-                <ul className="mt-3.5 space-y-2">
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4 sm:p-6">
+                <h2 className="text-base font-semibold text-[var(--ink)]">
+                  Công thức và dạng bài tính toán
+                </h2>
+                <ul className="mt-3 divide-y divide-[var(--line)]">
                   {exam.formulas.map((f, idx) => (
                     <li
                       key={idx}
-                      className={`flex items-start gap-2.5 rounded-xl p-3 text-xs leading-relaxed sm:text-sm ${
+                      className={`py-2.5 text-sm leading-relaxed ${
                         idx === 0 && f.endsWith(':')
-                          ? 'bg-amber-50 font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200'
-                          : 'bg-slate-50 text-slate-700 dark:bg-slate-800/60 dark:text-slate-200'
+                          ? 'font-semibold text-[var(--ink)]'
+                          : 'text-[var(--ink-muted)]'
                       }`}
                     >
-                      {!(idx === 0 && f.endsWith(':')) && (
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">
-                          {idx}
-                        </span>
-                      )}
-                      <span>{f}</span>
+                      {f}
                     </li>
                   ))}
                 </ul>
@@ -571,7 +537,6 @@ export function PracticeView({
           </div>
         )}
 
-        {/* PART IV: ESSAY */}
         {activeTab === 'essay' && (
           <div className="space-y-4">
             {essayList.map((q) => {
@@ -581,21 +546,22 @@ export function PracticeView({
               return (
                 <article
                   key={q.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-5"
+                  className="rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4 sm:p-6"
                 >
-                  <div className="flex items-start justify-between gap-2.5">
-                    <div className="text-sm leading-relaxed text-slate-900 dark:text-white sm:text-base">
-                      <span className="mr-2 rounded-lg bg-emerald-100 px-2 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                        Câu {q.number}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="max-w-[66ch] text-[15px] leading-relaxed text-[var(--ink)] sm:text-base">
+                      <span className="mr-2 font-semibold text-[var(--accent)]">
+                        Câu {q.number}.
                       </span>
-                      <span className="font-semibold">{q.prompt}</span>
+                      <span className="font-medium">{q.prompt}</span>
                     </div>
                     <button
                       onClick={() => onToggleBookmark(q.id)}
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition active:scale-90 ${
+                      aria-label={isBookmarked ? 'Bỏ lưu câu hỏi' : 'Lưu câu hỏi'}
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
                         isBookmarked
-                          ? 'bg-amber-100 text-amber-500 dark:bg-amber-950/60'
-                          : 'text-slate-400 hover:bg-slate-100 hover:text-amber-500 dark:hover:bg-slate-800'
+                          ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
+                          : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
                       }`}
                     >
                       <Star className={`h-4 w-4 ${isBookmarked ? 'fill-current' : ''}`} />
@@ -603,7 +569,7 @@ export function PracticeView({
                   </div>
 
                   {q.tableTitle && (
-                    <p className="mt-3 text-center text-xs font-bold text-slate-700 dark:text-slate-300 sm:text-sm">
+                    <p className="mt-3 text-center text-sm font-medium text-[var(--ink)]">
                       {q.tableTitle}
                     </p>
                   )}
@@ -613,9 +579,7 @@ export function PracticeView({
                   ))}
 
                   {q.subPrompt && (
-                    <p className="mt-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
-                      {q.subPrompt}
-                    </p>
+                    <p className="mt-2 text-sm font-medium text-[var(--ink)]">{q.subPrompt}</p>
                   )}
 
                   {q.hints.length > 0 && (
@@ -624,31 +588,17 @@ export function PracticeView({
                         onClick={() =>
                           setRevealedEssays((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
                         }
-                        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 text-xs font-bold text-emerald-800 transition active:scale-[0.98] hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 sm:w-auto"
+                        className="ts-button-secondary w-full text-sm sm:w-auto"
                       >
-                        {isRevealed ? (
-                          <>
-                            <EyeOff className="h-4 w-4" />
-                            Ẩn gợi ý trả lời
-                          </>
-                        ) : (
-                          <>
-                            <Eye className="h-4 w-4" />
-                            Xem gợi ý đáp án ({q.hints.length} ý chính)
-                          </>
-                        )}
+                        {isRevealed ? 'Ẩn gợi ý trả lời' : `Xem gợi ý (${q.hints.length} ý)`}
                       </button>
 
                       {isRevealed && (
-                        <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 dark:border-emerald-900/60 dark:bg-emerald-950/20 sm:p-4">
-                          <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
-                            <HelpCircle className="h-3.5 w-3.5" />
-                            Gợi ý đáp án
-                          </div>
-                          <ul className="space-y-2 text-xs leading-relaxed text-slate-800 dark:text-slate-200 sm:text-sm">
+                        <div className="mt-3 rounded-lg border-l-2 border-[var(--ok)] bg-[var(--ok-soft)] p-4">
+                          <ul className="space-y-2 text-sm leading-relaxed text-[var(--ink)]">
                             {q.hints.map((h, i) => (
                               <li key={i} className="flex items-start gap-2">
-                                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--ok)]" />
                                 <span>{h}</span>
                               </li>
                             ))}
@@ -664,9 +614,9 @@ export function PracticeView({
         )}
       </main>
 
-      {/* Fixed Bottom Thumb Navigation Bar (Card Mode) */}
+      {/* Fixed Bottom Thumb Bar (Card Mode) */}
       {showBottomNav && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3.5 pt-2.5 shadow-lg backdrop-blur-md pb-safe dark:border-slate-800 dark:bg-slate-900/95">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--line)] bg-[var(--paper)]/95 px-4 pt-2.5 backdrop-blur-sm pb-safe">
           <div className="mx-auto flex max-w-4xl items-center justify-between gap-2">
             <button
               disabled={safeCardIndex === 0}
@@ -674,13 +624,13 @@ export function PracticeView({
                 setCardIndex((i) => Math.max(0, i - 1));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 transition active:scale-95 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:flex-none sm:px-5 sm:text-sm"
+              className="ts-button-secondary flex-1 text-sm sm:flex-none sm:px-5"
             >
               <ChevronLeft className="h-4 w-4" />
               Câu trước
             </button>
 
-            <div className="px-2 text-center text-xs font-extrabold tabular-nums text-slate-600 dark:text-slate-300 sm:text-sm">
+            <div className="px-2 text-center text-sm font-semibold tabular-nums text-[var(--ink-muted)]">
               {safeCardIndex + 1} / {activeListLength}
             </div>
 
@@ -690,7 +640,7 @@ export function PracticeView({
                 setCardIndex((i) => Math.min(activeListLength - 1, i + 1));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-blue-700 px-3 text-xs font-bold text-white shadow-xs transition active:scale-95 disabled:opacity-40 hover:bg-blue-800 sm:flex-none sm:px-5 sm:text-sm"
+              className="ts-button flex-1 text-sm sm:flex-none sm:px-5"
             >
               Câu tiếp
               <ChevronRight className="h-4 w-4" />

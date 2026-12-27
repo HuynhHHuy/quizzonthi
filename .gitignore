@@ -4,6 +4,7 @@ node_modules/
 # Build output
 dist/
 .vercel/
+.taste-skill/
 
 # Generated exam bundle (rebuilt automatically via npm run sync-exams)
 src/generated/
