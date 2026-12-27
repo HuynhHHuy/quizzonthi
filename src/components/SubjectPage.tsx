@@ -127,6 +127,7 @@ export function SubjectPage({
             <div className="mt-3 grid grid-cols-2 gap-2.5">
               <button
                 type="button"
+                aria-pressed={mockMode === 'standard'}
                 onClick={() => {
                   setMockMode('standard');
                   setMcqCount(Math.min(18, exam.stats.answeredMcqCount));
@@ -148,6 +149,7 @@ export function SubjectPage({
 
               <button
                 type="button"
+                aria-pressed={mockMode === 'full'}
                 onClick={() => {
                   setMockMode('full');
                   setDurationMinutes(60);
@@ -293,7 +295,7 @@ export function SubjectPage({
           {history.length > 0 && (
             <button
               onClick={onClearHistory}
-              className="text-xs font-medium text-[var(--ink-muted)] transition hover:text-[var(--err)]"
+              className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 -mr-2 text-xs font-medium text-[var(--ink-muted)] transition hover:bg-[var(--err-soft)] hover:text-[var(--err)]"
             >
               Xóa lịch sử
             </button>

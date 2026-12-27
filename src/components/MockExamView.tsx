@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -13,7 +13,7 @@ import { DataTable } from './DataTable';
 
 interface MockExamViewProps {
   session: ActiveMockSession;
-  onUpdateSession: (updated: ActiveMockSession) => void;
+  onUpdateSession: (updated: ActiveMockSession, persist?: boolean) => void;
   onSubmit: (finalSession: ActiveMockSession) => void;
   onExit: () => void;
 }
@@ -28,20 +28,48 @@ export function MockExamView({
   const [showMobilePalette, setShowMobilePalette] = useState(false);
   const [mobileIndex, setMobileIndex] = useState(0);
 
+  // Keep latest session & callbacks in refs so setInterval never tears down every second
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
+  const onUpdateRef = useRef(onUpdateSession);
+  onUpdateRef.current = onUpdateSession;
+  const onSubmitRef = useRef(onSubmit);
+  onSubmitRef.current = onSubmit;
+
   useEffect(() => {
+    let ticks = 0;
     const timer = window.setInterval(() => {
-      if (session.remainingSeconds <= 1) {
+      const current = sessionRef.current;
+      ticks++;
+      if (current.remainingSeconds <= 1) {
         window.clearInterval(timer);
-        onSubmit({ ...session, remainingSeconds: 0 });
+        onSubmitRef.current({ ...current, remainingSeconds: 0 });
       } else {
-        onUpdateSession({
-          ...session,
-          remainingSeconds: session.remainingSeconds - 1,
-        });
+        // Persist timer to localStorage every 5 seconds instead of every 1 second
+        onUpdateRef.current(
+          { ...current, remainingSeconds: current.remainingSeconds - 1 },
+          ticks % 5 === 0
+        );
       }
     }, 1000);
-    return () => window.clearInterval(timer);
-  }, [session, onUpdateSession, onSubmit]);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  // Close dialogs with Escape key
+  useEffect(() => {
+    if (!showConfirm && !showMobilePalette) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (showConfirm) setShowConfirm(false);
+        else if (showMobilePalette) setShowMobilePalette(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showConfirm, showMobilePalette]);
 
   const totalItems = session.mcqQuestions.length + session.tfQuestions.length;
 
@@ -69,27 +97,38 @@ export function MockExamView({
     const flaggedIds = exists
       ? session.flaggedIds.filter((f) => f !== id)
       : [...session.flaggedIds, id];
-    onUpdateSession({ ...session, flaggedIds });
+    onUpdateSession({ ...session, flaggedIds }, true);
   };
 
   const selectMcq = (questionId: string, label: string) => {
-    onUpdateSession({
-      ...session,
-      mcqAnswers: { ...session.mcqAnswers, [questionId]: label },
-    });
+    onUpdateSession(
+      {
+        ...session,
+        mcqAnswers: { ...session.mcqAnswers, [questionId]: label },
+      },
+      true
+    );
   };
 
   const selectTf = (questionId: string, stmtLabel: string, value: boolean) => {
-    onUpdateSession({
-      ...session,
-      tfAnswers: {
-        ...session.tfAnswers,
-        [questionId]: {
-          ...(session.tfAnswers[questionId] || {}),
-          [stmtLabel]: value,
+    onUpdateSession(
+      {
+        ...session,
+        tfAnswers: {
+          ...session.tfAnswers,
+          [questionId]: {
+            ...(session.tfAnswers[questionId] || {}),
+            [stmtLabel]: value,
+          },
         },
       },
-    });
+      true
+    );
+  };
+
+  const handleExit = () => {
+    onUpdateSession(sessionRef.current, true);
+    onExit();
   };
 
   const jumpToIndex = (unifiedIdx: number, domId: string) => {
@@ -120,8 +159,9 @@ export function MockExamView({
           </div>
           <button
             onClick={() => toggleFlag(q.id)}
+            aria-pressed={flagged}
             aria-label="Đánh dấu xem lại"
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
               flagged
                 ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
                 : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
@@ -141,6 +181,7 @@ export function MockExamView({
             return (
               <button
                 key={opt.label}
+                aria-pressed={isPicked}
                 onClick={() => selectMcq(q.id, opt.label)}
                 className={`flex min-h-[52px] items-start gap-3 rounded-lg border p-3.5 text-left text-sm transition active:scale-[0.99] ${
                   isPicked
@@ -151,7 +192,7 @@ export function MockExamView({
                 <span
                   className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${
                     isPicked
-                      ? 'bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                      ? 'bg-[var(--accent)] text-[var(--on-accent)]'
                       : 'border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink)]'
                   }`}
                 >
@@ -183,8 +224,9 @@ export function MockExamView({
           </div>
           <button
             onClick={() => toggleFlag(q.id)}
+            aria-pressed={flagged}
             aria-label="Đánh dấu xem lại"
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
               flagged
                 ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
                 : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
@@ -195,7 +237,7 @@ export function MockExamView({
         </div>
 
         {q.passage.length > 0 && (
-          <div className="mt-3 rounded-lg border-l-2 border-[var(--accent)] bg-[var(--paper)] p-3.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+          <div className="mt-3 rounded-lg border border-[var(--line)] bg-[var(--paper)] p-3.5 text-sm leading-relaxed text-[var(--ink-muted)]">
             {q.passage.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -223,10 +265,11 @@ export function MockExamView({
                     return (
                       <button
                         key={btn.label}
+                        aria-pressed={isPicked}
                         onClick={() => selectTf(q.id, st.label, btn.val)}
-                        className={`h-11 rounded-lg border px-4 text-sm font-medium transition active:scale-95 sm:h-9 sm:min-w-[80px] ${
+                        className={`h-11 rounded-lg border px-4 text-sm font-medium transition active:scale-95 sm:h-10 sm:min-w-[84px] ${
                           isPicked
-                            ? 'border-[var(--accent)] bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                            ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]'
                             : 'border-[var(--line)] bg-[var(--sheet)] text-[var(--ink)] hover:border-[var(--accent)]'
                         }`}
                       >
@@ -266,9 +309,9 @@ export function MockExamView({
                 <button
                   key={q.id}
                   onClick={() => jumpToIndex(idx, `mock-mcq-${idx}`)}
-                  className={`relative flex h-10 items-center justify-center rounded-lg border text-xs font-semibold tabular-nums transition active:scale-95 lg:h-9 ${
+                  className={`relative flex h-11 items-center justify-center rounded-lg border text-xs font-semibold tabular-nums transition active:scale-95 lg:h-9 ${
                     done
-                      ? 'border-[var(--accent)] bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]'
                       : 'border-[var(--line)] bg-[var(--paper)] text-[var(--ink)]'
                   } ${isCurrent ? 'ring-2 ring-[var(--warn)] lg:ring-0' : ''}`}
                 >
@@ -298,9 +341,9 @@ export function MockExamView({
                 <button
                   key={q.id}
                   onClick={() => jumpToIndex(unifiedIdx, `mock-tf-${idx}`)}
-                  className={`relative flex h-10 items-center justify-center rounded-lg border text-xs font-semibold transition active:scale-95 lg:h-9 ${
+                  className={`relative flex h-11 items-center justify-center rounded-lg border text-xs font-semibold transition active:scale-95 lg:h-9 ${
                     full
-                      ? 'border-[var(--accent)] bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]'
                       : count > 0
                         ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                         : 'border-[var(--line)] bg-[var(--paper)] text-[var(--ink)]'
@@ -327,7 +370,7 @@ export function MockExamView({
         >
           Nộp bài thi
         </button>
-        <button onClick={onExit} className="ts-button-secondary w-full text-sm">
+        <button onClick={handleExit} className="ts-button-secondary w-full text-sm">
           Tạm thoát và lưu bài
         </button>
       </div>
@@ -343,10 +386,10 @@ export function MockExamView({
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-3 tabular-nums">
             <div
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-semibold ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-semibold ${
                 isLowTime
-                  ? 'bg-[var(--err-soft)] text-[var(--err)]'
-                  : 'bg-[var(--sheet)] border border-[var(--line)] text-[var(--ink)]'
+                  ? 'border border-[var(--err-line)] bg-[var(--err-soft)] text-[var(--err)]'
+                  : 'border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink)]'
               }`}
             >
               <Clock className="h-4 w-4" />
@@ -359,7 +402,7 @@ export function MockExamView({
 
           <button
             onClick={() => setShowConfirm(true)}
-            className="ts-button min-h-[2.25rem] px-4 py-1.5 text-sm"
+            className="ts-button min-h-[2.5rem] px-4 py-1.5 text-sm"
           >
             Nộp bài
           </button>
@@ -460,6 +503,9 @@ export function MockExamView({
       {/* Mobile Palette Bottom Sheet */}
       {showMobilePalette && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mobile-palette-title"
           className="fixed inset-0 z-40 flex items-end bg-black/45 lg:hidden"
           onClick={() => setShowMobilePalette(false)}
         >
@@ -469,11 +515,13 @@ export function MockExamView({
           >
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--line)]" />
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-semibold text-[var(--ink)]">Bảng câu hỏi</h3>
+              <h3 id="mobile-palette-title" className="text-base font-semibold text-[var(--ink)]">
+                Bảng câu hỏi
+              </h3>
               <button
                 onClick={() => setShowMobilePalette(false)}
                 aria-label="Đóng bảng câu hỏi"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]"
+                className="flex h-10 w-10 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -485,9 +533,20 @@ export function MockExamView({
 
       {/* Submit Confirmation Dialog */}
       {showConfirm && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-3 sm:items-center sm:p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[var(--line)] bg-[var(--sheet)] p-5 shadow-xl sm:p-6">
-            <h3 className="text-base font-semibold text-[var(--ink)]">Xác nhận nộp bài?</h3>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="submit-confirm-title"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-3 sm:items-center sm:p-4"
+          onClick={() => setShowConfirm(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-[var(--line)] bg-[var(--sheet)] p-5 shadow-xl sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 id="submit-confirm-title" className="text-base font-semibold text-[var(--ink)]">
+              Xác nhận nộp bài?
+            </h3>
             <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
               Bạn đã làm{' '}
               <strong className="text-[var(--ink)]">

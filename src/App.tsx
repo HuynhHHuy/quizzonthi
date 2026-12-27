@@ -108,11 +108,16 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleUpdateMockSession = useCallback((updated: ActiveMockSession) => {
-    saveInProgressSession(updated);
-    setInProgress(updated);
-    setView((prev) => (prev.type === 'mock' ? { ...prev, session: updated } : prev));
-  }, []);
+  const handleUpdateMockSession = useCallback(
+    (updated: ActiveMockSession, persist = true) => {
+      if (persist) {
+        saveInProgressSession(updated);
+      }
+      setInProgress(updated);
+      setView((prev) => (prev.type === 'mock' ? { ...prev, session: updated } : prev));
+    },
+    []
+  );
 
   const handleSubmitMock = useCallback(
     (finalSession: ActiveMockSession, lastConfig?: MockExamConfig) => {
@@ -286,10 +291,7 @@ export function App() {
 
       {view.type !== 'practice' && view.type !== 'mock' && (
         <footer className="mt-12 border-t border-[var(--line)] py-6 text-center text-xs text-[var(--ink-muted)]">
-          <p className="font-medium text-[var(--ink)]">
-            Trường THPT Cái Bè · Ôn thi cuối kì Khối 10
-          </p>
-          <p className="mt-1">Dữ liệu ôn tập lưu trực tiếp trên trình duyệt</p>
+          <p className="font-medium text-[var(--ink)]">Trường THPT Cái Bè · Ôn thi cuối kì</p>
         </footer>
       )}
     </div>

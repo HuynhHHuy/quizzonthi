@@ -61,7 +61,7 @@ export function ResultView({
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-5 sm:px-6 sm:py-8">
-      {/* Crisp Document Score Summary */}
+      {/* Document Score Summary */}
       <section className="rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -129,10 +129,11 @@ export function ResultView({
           ).map((tab) => (
             <button
               key={tab.id}
+              aria-pressed={filter === tab.id}
               onClick={() => setFilter(tab.id)}
-              className={`h-10 rounded-lg px-3 text-xs font-medium transition sm:h-9 ${
+              className={`min-h-[44px] rounded-lg px-3 text-xs font-medium transition sm:min-h-[36px] ${
                 filter === tab.id
-                  ? 'bg-[var(--accent)] text-white dark:text-[#0e141f]'
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)]'
                   : 'border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
               }`}
             >
@@ -172,8 +173,9 @@ export function ResultView({
                   </div>
                   <button
                     onClick={() => onToggleBookmark(q.id)}
+                    aria-pressed={isBookmarked}
                     aria-label={isBookmarked ? 'Bỏ lưu câu hỏi' : 'Lưu câu hỏi'}
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
                       isBookmarked
                         ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
                         : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
@@ -204,10 +206,10 @@ export function ResultView({
                 </div>
 
                 <div
-                  className={`mt-3 rounded-lg border-l-2 p-3 text-xs leading-relaxed sm:text-sm ${
+                  className={`mt-3 rounded-lg border p-3 text-xs leading-relaxed sm:text-sm ${
                     isCorrect
-                      ? 'border-[var(--ok)] bg-[var(--ok-soft)] text-[var(--ink)]'
-                      : 'border-[var(--err)] bg-[var(--err-soft)] text-[var(--ink)]'
+                      ? 'border-[var(--ok-line)] bg-[var(--ok-soft)] text-[var(--ink)]'
+                      : 'border-[var(--err-line)] bg-[var(--err-soft)] text-[var(--ink)]'
                   }`}
                 >
                   <span className="font-semibold">
@@ -252,8 +254,9 @@ export function ResultView({
                   </div>
                   <button
                     onClick={() => onToggleBookmark(q.id)}
+                    aria-pressed={isBookmarked}
                     aria-label={isBookmarked ? 'Bỏ lưu câu hỏi' : 'Lưu câu hỏi'}
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
                       isBookmarked
                         ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
                         : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
@@ -264,7 +267,7 @@ export function ResultView({
                 </div>
 
                 {q.passage.length > 0 && (
-                  <div className="mt-3 rounded-lg border-l-2 border-[var(--accent)] bg-[var(--paper)] p-3.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                  <div className="mt-3 rounded-lg border border-[var(--line)] bg-[var(--paper)] p-3.5 text-sm leading-relaxed text-[var(--ink-muted)]">
                     {q.passage.map((p, i) => (
                       <p key={i}>{p}</p>
                     ))}
@@ -278,10 +281,10 @@ export function ResultView({
                     return (
                       <div
                         key={st.label}
-                        className={`rounded-lg border-l-2 p-3 text-sm ${
+                        className={`rounded-lg border p-3 text-sm ${
                           correct
-                            ? 'border-[var(--ok)] bg-[var(--ok-soft)]'
-                            : 'border-[var(--err)] bg-[var(--err-soft)]'
+                            ? 'border-[var(--ok-line)] bg-[var(--ok-soft)]'
+                            : 'border-[var(--err-line)] bg-[var(--err-soft)]'
                         }`}
                       >
                         <p className="leading-relaxed text-[var(--ink)]">

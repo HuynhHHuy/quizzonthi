@@ -144,8 +144,9 @@ export function PracticeView({
           </div>
           <button
             onClick={() => onToggleBookmark(q.id)}
+            aria-pressed={isBookmarked}
             aria-label={isBookmarked ? 'Bỏ lưu câu hỏi' : 'Lưu câu hỏi'}
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
               isBookmarked
                 ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
                 : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
@@ -180,6 +181,7 @@ export function PracticeView({
             return (
               <button
                 key={opt.label}
+                aria-pressed={isThisChosen}
                 onClick={() => handleChooseMcq(q.id, opt.label, q.answer)}
                 className={`flex min-h-[52px] items-start gap-3 rounded-lg border p-3.5 text-left text-sm transition active:scale-[0.99] ${cls}`}
               >
@@ -194,10 +196,10 @@ export function PracticeView({
 
         {isAnswered && q.answer && (
           <div
-            className={`mt-4 rounded-lg border-l-2 p-3.5 text-sm leading-relaxed ${
+            className={`mt-4 rounded-lg border p-3.5 text-sm leading-relaxed ${
               isCorrect
-                ? 'border-[var(--ok)] bg-[var(--ok-soft)] text-[var(--ink)]'
-                : 'border-[var(--err)] bg-[var(--err-soft)] text-[var(--ink)]'
+                ? 'border-[var(--ok-line)] bg-[var(--ok-soft)] text-[var(--ink)]'
+                : 'border-[var(--err-line)] bg-[var(--err-soft)] text-[var(--ink)]'
             }`}
           >
             <span className="font-semibold">
@@ -226,8 +228,9 @@ export function PracticeView({
           </div>
           <button
             onClick={() => onToggleBookmark(q.id)}
+            aria-pressed={isBookmarked}
             aria-label={isBookmarked ? 'Bỏ lưu câu hỏi' : 'Lưu câu hỏi'}
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
               isBookmarked
                 ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
                 : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
@@ -238,7 +241,7 @@ export function PracticeView({
         </div>
 
         {q.passage.length > 0 && (
-          <div className="mt-3 rounded-lg border-l-2 border-[var(--accent)] bg-[var(--paper)] p-3.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+          <div className="mt-3 rounded-lg border border-[var(--line)] bg-[var(--paper)] p-3.5 text-sm leading-relaxed text-[var(--ink-muted)]">
             {q.passage.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -280,10 +283,11 @@ export function PracticeView({
                     return (
                       <button
                         key={btn.label}
+                        aria-pressed={isPicked}
                         onClick={() =>
                           handleChooseTf(q.id, st.label, btn.val, st.answer, q.statements)
                         }
-                        className={`h-11 rounded-lg border px-4 text-sm font-medium transition active:scale-95 sm:h-9 sm:min-w-[80px] ${cls}`}
+                        className={`h-11 rounded-lg border px-4 text-sm font-medium transition active:scale-95 sm:h-10 sm:min-w-[84px] ${cls}`}
                       >
                         {btn.label}
                       </button>
@@ -293,10 +297,10 @@ export function PracticeView({
 
                 {answered && st.explanation && (
                   <p
-                    className={`mt-2.5 rounded-lg border-l-2 px-3 py-2 text-xs leading-relaxed ${
+                    className={`mt-2.5 rounded-lg border px-3 py-2 text-xs leading-relaxed ${
                       correct
-                        ? 'border-[var(--ok)] bg-[var(--ok-soft)] text-[var(--ink)]'
-                        : 'border-[var(--err)] bg-[var(--err-soft)] text-[var(--ink)]'
+                        ? 'border-[var(--ok-line)] bg-[var(--ok-soft)] text-[var(--ink)]'
+                        : 'border-[var(--err-line)] bg-[var(--err-soft)] text-[var(--ink)]'
                     }`}
                   >
                     {st.explanation}
@@ -318,10 +322,11 @@ export function PracticeView({
           <div className="flex items-center justify-between gap-2">
             <button
               onClick={onBack}
-              className="inline-flex h-9 min-w-0 items-center gap-1.5 text-sm font-medium text-[var(--ink)] active:opacity-70"
+              className="inline-flex h-10 min-w-0 items-center gap-1.5 rounded-lg pr-2 text-sm font-medium text-[var(--ink)] active:opacity-70"
             >
               <ArrowLeft className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
-              <span className="truncate">
+              <span className="truncate sm:hidden">{subject.shortName}</span>
+              <span className="hidden truncate sm:inline">
                 {modeTitle} · {subject.shortName}
               </span>
             </button>
@@ -330,8 +335,9 @@ export function PracticeView({
               {(activeTab === 'mcq' || activeTab === 'tf') && (
                 <div className="inline-flex rounded-lg border border-[var(--line)] bg-[var(--sheet)] p-0.5">
                   <button
+                    aria-pressed={viewMode === 'card'}
                     onClick={() => setViewMode('card')}
-                    className={`inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-xs font-medium transition ${
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition ${
                       viewMode === 'card'
                         ? 'bg-[var(--sheet-subtle)] text-[var(--ink)]'
                         : 'text-[var(--ink-muted)]'
@@ -341,8 +347,9 @@ export function PracticeView({
                     Từng câu
                   </button>
                   <button
+                    aria-pressed={viewMode === 'list'}
                     onClick={() => setViewMode('list')}
-                    className={`inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-xs font-medium transition ${
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition ${
                       viewMode === 'list'
                         ? 'bg-[var(--sheet-subtle)] text-[var(--ink)]'
                         : 'text-[var(--ink-muted)]'
@@ -359,33 +366,35 @@ export function PracticeView({
                   onClick={() => setMcqSelected({})}
                   title="Làm lại"
                   aria-label="Làm lại"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)] active:scale-95 hover:text-[var(--ink)]"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)] active:scale-95 hover:text-[var(--ink)]"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" />
+                  <RotateCcw className="h-4 w-4" />
                 </button>
               )}
             </div>
           </div>
 
-          {/* Horizontal Part Tabs */}
+          {/* Horizontal Part Tabs — >= 40px height */}
           <div className="mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
             <button
+              aria-pressed={activeTab === 'mcq'}
               onClick={() => switchTab('mcq')}
-              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`min-h-[40px] shrink-0 rounded-lg px-3.5 text-xs font-medium transition ${
                 activeTab === 'mcq'
-                  ? 'bg-[var(--accent)] text-white dark:text-[#0e141f]'
-                  : 'bg-[var(--sheet)] text-[var(--ink-muted)] border border-[var(--line)]'
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)]'
+                  : 'border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)]'
               }`}
             >
               Phần I · Trắc nghiệm ({mcqList.length})
             </button>
 
             <button
+              aria-pressed={activeTab === 'tf'}
               onClick={() => switchTab('tf')}
-              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`min-h-[40px] shrink-0 rounded-lg px-3.5 text-xs font-medium transition ${
                 activeTab === 'tf'
-                  ? 'bg-[var(--accent)] text-white dark:text-[#0e141f]'
-                  : 'bg-[var(--sheet)] text-[var(--ink-muted)] border border-[var(--line)]'
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)]'
+                  : 'border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)]'
               }`}
             >
               Phần II · Đúng–Sai ({tfList.length})
@@ -393,11 +402,12 @@ export function PracticeView({
 
             {filter === 'all' && (exam.formulas.length > 0 || exam.shortAnswer.length > 0) && (
               <button
+                aria-pressed={activeTab === 'short'}
                 onClick={() => switchTab('short')}
-                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                className={`min-h-[40px] shrink-0 rounded-lg px-3.5 text-xs font-medium transition ${
                   activeTab === 'short'
-                    ? 'bg-[var(--accent)] text-white dark:text-[#0e141f]'
-                    : 'bg-[var(--sheet)] text-[var(--ink-muted)] border border-[var(--line)]'
+                    ? 'bg-[var(--accent)] text-[var(--on-accent)]'
+                    : 'border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)]'
                 }`}
               >
                 Phần III · {exam.shortAnswer.length > 0 ? 'Trả lời ngắn' : 'Công thức'}
@@ -406,11 +416,12 @@ export function PracticeView({
 
             {(filter === 'all' || essayList.length > 0) && exam.essay.length > 0 && (
               <button
+                aria-pressed={activeTab === 'essay'}
                 onClick={() => switchTab('essay')}
-                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                className={`min-h-[40px] shrink-0 rounded-lg px-3.5 text-xs font-medium transition ${
                   activeTab === 'essay'
-                    ? 'bg-[var(--accent)] text-white dark:text-[#0e141f]'
-                    : 'bg-[var(--sheet)] text-[var(--ink-muted)] border border-[var(--line)]'
+                    ? 'bg-[var(--accent)] text-[var(--on-accent)]'
+                    : 'border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)]'
                 }`}
               >
                 Phần IV · Tự luận ({essayList.length})
@@ -484,6 +495,7 @@ export function PracticeView({
                       <div className="mt-3 flex gap-2">
                         <input
                           type="text"
+                          aria-label={`Nhập đáp án câu ${q.number}`}
                           value={val}
                           onChange={(e) =>
                             setShortInputs((prev) => ({ ...prev, [q.id]: e.target.value }))
@@ -557,8 +569,9 @@ export function PracticeView({
                     </div>
                     <button
                       onClick={() => onToggleBookmark(q.id)}
+                      aria-pressed={isBookmarked}
                       aria-label={isBookmarked ? 'Bỏ lưu câu hỏi' : 'Lưu câu hỏi'}
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition active:scale-90 ${
                         isBookmarked
                           ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
                           : 'text-[var(--ink-muted)] hover:bg-[var(--sheet-subtle)]'
@@ -585,6 +598,7 @@ export function PracticeView({
                   {q.hints.length > 0 && (
                     <div className="mt-4">
                       <button
+                        aria-expanded={isRevealed}
                         onClick={() =>
                           setRevealedEssays((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
                         }
@@ -594,7 +608,7 @@ export function PracticeView({
                       </button>
 
                       {isRevealed && (
-                        <div className="mt-3 rounded-lg border-l-2 border-[var(--ok)] bg-[var(--ok-soft)] p-4">
+                        <div className="mt-3 rounded-lg border border-[var(--ok-line)] bg-[var(--ok-soft)] p-4">
                           <ul className="space-y-2 text-sm leading-relaxed text-[var(--ink)]">
                             {q.hints.map((h, i) => (
                               <li key={i} className="flex items-start gap-2">

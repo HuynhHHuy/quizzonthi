@@ -13,13 +13,17 @@ export function Navbar({ theme, onToggleTheme, onGoHome, showHomeButton }: Navba
       <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:h-16 sm:px-6">
         <button
           onClick={onGoHome}
-          className="flex min-w-0 items-baseline gap-2 text-left transition active:opacity-75 focus:outline-none"
+          className="flex min-w-0 items-center gap-2.5 rounded-lg py-1 pr-2 text-left transition active:opacity-80"
         >
+          <img
+            src="/logo-thpt-caibe.jpg"
+            alt="Logo Trường THPT Cái Bè"
+            width={36}
+            height={36}
+            className="h-9 w-9 shrink-0 rounded-full border border-[var(--line)] bg-white object-cover sm:h-10 sm:w-10"
+          />
           <span className="truncate text-[15px] font-semibold tracking-tight text-[var(--ink)] sm:text-base">
             THPT Cái Bè
-          </span>
-          <span className="shrink-0 text-xs text-[var(--ink-muted)] sm:text-sm">
-            Khối 10
           </span>
         </button>
 
@@ -28,7 +32,7 @@ export function Navbar({ theme, onToggleTheme, onGoHome, showHomeButton }: Navba
             <button
               onClick={onGoHome}
               aria-label="Về danh sách môn học"
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--sheet)] px-3 text-sm font-medium text-[var(--ink)] transition active:scale-95 hover:bg-[var(--sheet-subtle)]"
+              className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--sheet)] px-3 text-sm font-medium text-[var(--ink)] transition active:scale-95 hover:bg-[var(--sheet-subtle)] sm:h-10"
             >
               <Home className="h-4 w-4 text-[var(--ink-muted)]" />
               <span className="hidden sm:inline">Chọn môn</span>
@@ -39,7 +43,7 @@ export function Navbar({ theme, onToggleTheme, onGoHome, showHomeButton }: Navba
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
             title={theme === 'dark' ? 'Giao diện sáng' : 'Giao diện tối'}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)] transition active:scale-95 hover:bg-[var(--sheet-subtle)] hover:text-[var(--ink)]"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)] transition active:scale-95 hover:bg-[var(--sheet-subtle)] hover:text-[var(--ink)] sm:h-10 sm:w-10"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>

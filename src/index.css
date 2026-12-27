@@ -3,39 +3,47 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #f7f5f0;
+  --paper: #f5f6f8;
   --sheet: #ffffff;
-  --sheet-subtle: #f1eee7;
-  --ink: #18191c;
-  --ink-muted: #5c5e66;
-  --line: #e4e0d7;
-  --accent: #1b437a;
-  --accent-hover: #14335e;
-  --accent-soft: #eaf0f8;
-  --ok: #1f6e4a;
-  --ok-soft: #eaf5ef;
+  --sheet-subtle: #eceff3;
+  --ink: #16191f;
+  --ink-muted: #565d6a;
+  --line: #dde1e8;
+  --accent: #165196;
+  --accent-hover: #103e75;
+  --accent-soft: #e8f0fa;
+  --on-accent: #ffffff;
+  --ok: #1d6f49;
+  --ok-soft: #e9f5ef;
+  --ok-line: #b6dec8;
   --err: #b83227;
   --err-soft: #fbeeed;
+  --err-line: #efc2be;
   --warn: #9a5b13;
   --warn-soft: #fdf4e7;
+  --warn-line: #ecd3ad;
 }
 
 .dark {
-  --paper: #141517;
-  --sheet: #1c1e22;
-  --sheet-subtle: #24272c;
-  --ink: #efece6;
-  --ink-muted: #9b9ea6;
-  --line: #2d3038;
-  --accent: #5d90d6;
-  --accent-hover: #74a3e3;
-  --accent-soft: #1d2838;
+  --paper: #14161a;
+  --sheet: #1b1e24;
+  --sheet-subtle: #242830;
+  --ink: #eef0f4;
+  --ink-muted: #98a0ae;
+  --line: #2c313b;
+  --accent: #639ce0;
+  --accent-hover: #7ab0ec;
+  --accent-soft: #1b2838;
+  --on-accent: #0d1420;
   --ok: #4cb782;
   --ok-soft: #162920;
+  --ok-line: #254d39;
   --err: #e56b61;
   --err-soft: #2e1b1a;
+  --err-line: #572d2a;
   --warn: #e0a04f;
   --warn-soft: #2b2318;
+  --warn-line: #544024;
 }
 
 @layer base {
@@ -48,7 +56,13 @@
     font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--paper);
     color: var(--ink);
+    caret-color: var(--accent);
     overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--ink);
   }
 
   button,
@@ -57,9 +71,15 @@
   label {
     touch-action: manipulation;
   }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
-/* Taste Skill .ts-button primary control */
 .ts-button {
   display: inline-flex;
   align-items: center;
@@ -69,16 +89,12 @@
   padding: 0.625rem 1.125rem;
   border-radius: 0.625rem;
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   font-weight: 600;
   font-size: 0.9375rem;
   line-height: 1.25;
   transition: background-color 140ms ease, transform 100ms ease, opacity 140ms ease;
   cursor: pointer;
-}
-
-.dark .ts-button {
-  color: #0e141f;
 }
 
 .ts-button:hover:not(:disabled) {
@@ -87,11 +103,6 @@
 
 .ts-button:active:not(:disabled) {
   transform: scale(0.985);
-}
-
-.ts-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 
 .ts-button:disabled {
@@ -143,11 +154,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ts-button:active:not(:disabled),
+  .ts-button-secondary:active:not(:disabled) {
+    transform: none;
   }
 }

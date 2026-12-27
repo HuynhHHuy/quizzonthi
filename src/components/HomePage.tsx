@@ -55,18 +55,12 @@ export function HomePage({
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
-      {/* Opening: clear in 3 seconds, zero decorative bloat */}
       <section>
         <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">
-          Ôn thi cuối kì Khối 10
+          Ôn thi cuối kì
         </h1>
-        <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[var(--ink-muted)] sm:text-[15px]">
-          Đề cương và bài thi thử theo cấu trúc GDPT 2018 của Trường THPT Cái Bè. Chọn môn bên dưới
-          để bắt đầu ngay, tiến độ được lưu trên thiết bị này.
-        </p>
 
-        {/* Quiet, reading-size inline summary strip */}
-        <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-y border-[var(--line)] py-3 text-sm tabular-nums">
+        <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-y border-[var(--line)] py-3 text-sm tabular-nums">
           <div className="flex items-baseline gap-1.5">
             <dt className="text-[var(--ink-muted)]">Điểm TB</dt>
             <dd className="font-semibold text-[var(--ink)]">
@@ -89,9 +83,8 @@ export function HomePage({
         </dl>
       </section>
 
-      {/* Resume In-Progress Exam */}
       {inProgress && (
-        <section className="mt-5 rounded-xl border border-[var(--line)] bg-[var(--warn-soft)] p-4 sm:flex sm:items-center sm:justify-between sm:gap-4">
+        <section className="mt-5 rounded-xl border border-[var(--warn-line)] bg-[var(--warn-soft)] p-4 sm:flex sm:items-center sm:justify-between sm:gap-4">
           <div className="flex items-start gap-3">
             <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[var(--warn)]" />
             <div className="min-w-0">
@@ -115,7 +108,6 @@ export function HomePage({
         </section>
       )}
 
-      {/* Subject Directory */}
       <section className="mt-6 sm:mt-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-base font-semibold text-[var(--ink)] sm:text-lg">
@@ -126,11 +118,12 @@ export function HomePage({
             <div className="relative w-full sm:w-64">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]" />
               <input
-                type="text"
+                type="search"
+                aria-label="Tìm môn học"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Tìm môn học"
-                className="h-11 w-full rounded-lg border border-[var(--line)] bg-[var(--sheet)] pl-9 pr-3 text-sm text-[var(--ink)] placeholder-[var(--ink-muted)] outline-none transition focus:border-[var(--accent)]"
+                className="h-11 w-full rounded-lg border border-[var(--line)] bg-[var(--sheet)] pl-9 pr-3 text-sm text-[var(--ink)] placeholder-[var(--ink-muted)] transition focus:border-[var(--accent)]"
               />
             </div>
           )}

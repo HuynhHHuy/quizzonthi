@@ -5,6 +5,7 @@ node_modules/
 dist/
 .vercel/
 .taste-skill/
+.impeccable/
 
 # Generated exam bundle (rebuilt automatically via npm run sync-exams)
 src/generated/
