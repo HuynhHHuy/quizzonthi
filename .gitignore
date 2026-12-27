@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vercel/
+
+# Generated exam bundle (rebuilt automatically via npm run sync-exams)
+src/generated/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+~$*.docx

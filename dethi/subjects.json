@@ -1,0 +1,82 @@
+{
+  "diali": {
+    "name": "Địa lí 10",
+    "shortName": "Địa lí",
+    "description": "Thủy quyển, Thổ nhưỡng quyển, Sinh quyển và kĩ năng tính toán số liệu khí hậu, thủy văn.",
+    "icon": "globe",
+    "accent": "emerald",
+    "defaultDurationMinutes": 45
+  },
+  "toan": {
+    "name": "Toán học 10",
+    "shortName": "Toán",
+    "description": "Mệnh đề, tập hợp, hàm số, hệ thức lượng và vectơ.",
+    "icon": "calculator",
+    "accent": "blue",
+    "defaultDurationMinutes": 90
+  },
+  "vatli": {
+    "name": "Vật lí 10",
+    "shortName": "Vật lí",
+    "description": "Động học, động lực học, công, năng lượng và công suất.",
+    "icon": "atom",
+    "accent": "indigo",
+    "defaultDurationMinutes": 45
+  },
+  "hoahoc": {
+    "name": "Hóa học 10",
+    "shortName": "Hóa học",
+    "description": "Cấu tạo nguyên tử, bảng tuần hoàn, liên kết hóa học và phản ứng oxi hóa - khử.",
+    "icon": "flask",
+    "accent": "violet",
+    "defaultDurationMinutes": 45
+  },
+  "sinhhoc": {
+    "name": "Sinh học 10",
+    "shortName": "Sinh học",
+    "description": "Sinh học tế bào, chuyển hóa vật chất và năng lượng, chu kì tế bào.",
+    "icon": "leaf",
+    "accent": "green",
+    "defaultDurationMinutes": 45
+  },
+  "lichsu": {
+    "name": "Lịch sử 10",
+    "shortName": "Lịch sử",
+    "description": "Các nền văn minh thế giới và văn minh Đại Việt.",
+    "icon": "landmark",
+    "accent": "amber",
+    "defaultDurationMinutes": 45
+  },
+  "tinhoc": {
+    "name": "Tin học 10",
+    "shortName": "Tin học",
+    "description": "Máy tính và xã hội tri thức, mạng máy tính và lập trình Python.",
+    "icon": "cpu",
+    "accent": "cyan",
+    "defaultDurationMinutes": 45
+  },
+  "tienganh": {
+    "name": "Tiếng Anh 10",
+    "shortName": "Tiếng Anh",
+    "description": "Từ vựng, ngữ pháp, đọc hiểu và kĩ năng sử dụng ngôn ngữ Khối 10.",
+    "icon": "languages",
+    "accent": "rose",
+    "defaultDurationMinutes": 45
+  },
+  "nguvan": {
+    "name": "Ngữ văn 10",
+    "shortName": "Ngữ văn",
+    "description": "Đọc hiểu văn bản và làm văn nghị luận xã hội, nghị luận văn học.",
+    "icon": "book-open",
+    "accent": "orange",
+    "defaultDurationMinutes": 90
+  },
+  "gdktpl": {
+    "name": "GDKT & PL 10",
+    "shortName": "GDKT & PL",
+    "description": "Giáo dục Kinh tế và Pháp luật Khối 10.",
+    "icon": "scale",
+    "accent": "sky",
+    "defaultDurationMinutes": 45
+  }
+}

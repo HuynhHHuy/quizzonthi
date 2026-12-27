@@ -1,0 +1,80 @@
+{
+  "mcq": {
+    "1": { "answer": "B", "explanation": "Thủy quyển là toàn bộ nước trên Trái Đất, bao gồm nước ở biển và đại dương, nước trên lục địa và hơi nước trong khí quyển." },
+    "2": { "answer": "B", "explanation": "Nước mặn ở các biển và đại dương chiếm khoảng 97,5% tổng lượng nước trên Trái Đất." },
+    "3": { "answer": "C", "explanation": "Nước ngọt (sông, hồ, nước ngầm...) là nguồn nước trực tiếp duy trì sự sống của con người và sinh vật trên lục địa." },
+    "4": { "answer": "D", "explanation": "Đại dương điều hòa nhiệt độ bề mặt Trái Đất còn băng tuyết phản xạ bức xạ Mặt Trời, giữ ổn định nhiệt độ toàn cầu." },
+    "5": { "answer": "A", "explanation": "Nước trên lục địa bao gồm nước trên mặt (sông, suối, hồ, đầm, băng tuyết) và nước ngầm." },
+    "6": { "answer": "A", "explanation": "Phần lớn nước ngầm được hình thành do nước trên mặt (nước mưa, nước sông, hồ, băng tuyết tan) thấm xuống qua các lớp đất đá." },
+    "7": { "answer": "D", "explanation": "Nước ngầm chiếm tỉ lệ lớn trong lượng nước ngọt lỏng có thể khai thác, được xem là kho nước ngọt quan trọng của Trái Đất." },
+    "8": { "answer": "A", "explanation": "Băng hà dự trữ gần 70% tổng lượng nước ngọt trên Trái Đất." },
+    "9": { "answer": "C", "explanation": "Các dòng biển trên đại dương được sinh ra chủ yếu do tác động của các loại gió thường xuyên (Tín phong, Tây ôn đới...)." },
+    "10": { "answer": "C", "explanation": "Nước có nhiệt dung riêng lớn hơn đất nên hấp thụ nhiệt chậm và tỏa nhiệt chậm hơn, làm biên độ nhiệt ở đại dương nhỏ hơn lục địa." },
+    "11": { "answer": "B", "explanation": "Độ muối nước biển phụ thuộc chủ yếu vào tương quan giữa lượng bốc hơi, lượng mưa và lượng nước sông đổ vào." },
+    "12": { "answer": "C", "explanation": "Vùng chí tuyến/nhiệt đới có lượng bốc hơi rất lớn nhưng lượng mưa tương đối ít nên độ muối cao nhất (khoảng 36,8‰)." },
+    "13": { "answer": "A", "explanation": "Bức xạ Mặt Trời chỉ xuyên qua được lớp nước mặt, càng xuống sâu bức xạ càng yếu nên nhiệt độ giảm dần." },
+    "14": { "answer": "D", "explanation": "Sóng biển là hình thức dao động của nước biển theo chiều thẳng đứng, nguyên nhân chủ yếu do gió thổi trên bề mặt." },
+    "15": { "answer": "A", "explanation": "Vào ngày Trăng tròn và Trăng non, Mặt Trời, Trái Đất và Mặt Trăng thẳng hàng nên lực hút của Mặt Trăng và Mặt Trời cộng hưởng làm triều cường đạt cực đại." },
+    "16": { "answer": "B", "explanation": "Dòng biển nóng mang khối nước ấm làm tăng nhiệt độ và lượng bốc hơi, khiến vùng ven bờ ấm và ẩm hơn." },
+    "17": { "answer": "A", "explanation": "Mùa khô lượng nước ngọt từ sông đổ ra biển ít đi, khả năng pha loãng nước biển giảm nên độ muối vùng cửa sông tăng lên." },
+    "18": { "answer": "B", "explanation": "Dòng biển nóng (như dòng Bắc Đại Tây Dương ở Tây Âu) giúp khí hậu ven biển vĩ độ cao ấm áp, ôn hòa hơn vào mùa đông." },
+    "19": { "answer": "A", "explanation": "Khi có cảnh báo sóng thần do động đất dưới đáy biển, biện pháp an toàn và hiệu quả nhất là sơ tán ngay đến vùng đất cao." },
+    "20": { "answer": "A", "explanation": "Vùng ven biển có biên độ thủy triều lớn rất thuận lợi để xây dựng nhà máy điện thủy triều." },
+    "21": { "answer": "A", "explanation": "Theo khái niệm SGK Địa lí 10, đất (thổ nhưỡng) là lớp vật chất tơi xốp ở bề mặt lục địa, được đặc trưng bởi độ phì." },
+    "22": { "answer": "C", "explanation": "Đất là lớp vật chất mỏng bao phủ bề mặt các lục địa và đảo." },
+    "23": { "answer": "B", "explanation": "Độ phì là đặc trưng cơ bản và quan trọng nhất của đất (thổ nhưỡng)." },
+    "24": { "answer": "C", "explanation": "Độ phì là khả năng đất cung cấp nước, nhiệt, khí và chất dinh dưỡng cần thiết cho thực vật sinh trưởng và phát triển." },
+    "25": { "answer": "A", "explanation": "Đất được hình thành từ sản phẩm phong hóa của các loại đá gốc dưới tác động tổng hợp của nhiều nhân tố tự nhiên và con người." },
+    "26": { "answer": "B", "explanation": "Theo phẫu diện từ trên xuống dưới gồm: lớp đất (thổ nhưỡng) → tầng đá mẹ → tầng đá gốc." },
+    "27": { "answer": "A", "explanation": "Đá mẹ là nguồn cung cấp vật chất vô cơ và quyết định thành phần khoáng vật, thành phần cơ giới của đất." },
+    "28": { "answer": "A", "explanation": "6 nhân tố hình thành đất gồm: đá mẹ, khí hậu, sinh vật, địa hình, thời gian và con người." },
+    "29": { "answer": "B", "explanation": "Đá mẹ là những sản phẩm phá hủy (phong hóa) từ đá gốc, đóng vai trò nền tảng vật chất vô cơ của đất." },
+    "30": { "answer": "B", "explanation": "Từ bề mặt đất đi xuống sâu lần lượt là: lớp phủ thổ nhưỡng → lớp vỏ phong hóa → đá gốc." },
+    "31": { "answer": "B", "explanation": "Ở vùng núi cao nhiệt độ thấp, quá trình phong hóa đá và phân hủy chất hữu cơ diễn ra chậm nên quá trình hình thành đất yếu." },
+    "32": { "answer": "D", "explanation": "Ở vùng đồng bằng thấp phẳng, quá trình bồi tụ phù sa chiếm ưu thế nên tầng đất dày và giàu dinh dưỡng." },
+    "33": { "answer": "B", "explanation": "Đặc điểm quan trọng nhất phân biệt đất với đá vụn thông thường là đất có độ phì giúp thực vật sinh trưởng." },
+    "34": { "answer": "A", "explanation": "Độ phì thể hiện khả năng cung cấp nước, chất dinh dưỡng, nhiệt và khí cần thiết để thực vật sinh trưởng." },
+    "35": { "answer": "B", "explanation": "Đá mẹ cung cấp vật chất vô cơ, quyết định thành phần khoáng vật và ảnh hưởng lớn đến tính chất lí, hóa của đất." },
+    "36": { "answer": "A", "explanation": "Khí hậu tác động trực tiếp qua nhiệt độ và độ ẩm đến tốc độ phong hóa đá, rửa trôi và phân giải chất hữu cơ." },
+    "37": { "answer": "C", "explanation": "Sinh vật đóng vai trò chủ đạo trong việc cung cấp chất hữu cơ, hình thành mùn và làm tăng độ phì của đất." },
+    "38": { "answer": "A", "explanation": "Độ cao, độ dốc và hướng sườn của địa hình làm thay đổi nhiệt ẩm và tốc độ xói mòn, rửa trôi hoặc bồi tụ đất." },
+    "39": { "answer": "B", "explanation": "Trên sườn dốc, nước mưa chảy tràn với tốc độ lớn, dễ cuốn trôi lớp đất mặt màu mỡ gây xói mòn, rửa trôi mạnh." },
+    "40": { "answer": "C", "explanation": "Con người có thể làm tăng độ phì (bón phân, thủy lợi, trồng cây phủ xanh) hoặc làm thoái hóa đất (phá rừng, canh tác không hợp lí)." },
+    "41": { "answer": "B", "explanation": "Sinh quyển là một bộ phận của Trái Đất, bao gồm toàn bộ sinh vật sinh sống trong các lớp vỏ địa lí (khí quyển, thủy quyển, thạch quyển)." },
+    "42": { "answer": "B", "explanation": "Giới hạn trên của sinh quyển tiếp giáp với tầng ô-dôn (độ cao khoảng 22 km), nơi hấp thụ tia cực tím bảo vệ sinh vật." },
+    "43": { "answer": "B", "explanation": "Sự phân hóa của khí hậu, đất và địa hình tạo nên các điều kiện sống khác nhau khiến sinh vật phân bố không đồng đều." },
+    "44": { "answer": "A", "explanation": "Nhiệt độ, độ ẩm, ánh sáng là những yếu tố khí hậu quyết định trực tiếp đến sự tồn tại, sinh trưởng và phân bố của sinh vật." },
+    "45": { "answer": "A", "explanation": "Nhiệt độ và độ ẩm thích hợp giúp thực vật quang hợp, trao đổi chất thuận lợi và phát triển phong phú." },
+    "46": { "answer": "B", "explanation": "Độ phì, độ ẩm, độ pH và chất dinh dưỡng trong đất quyết định trực tiếp đến loài và năng suất của thực vật." },
+    "47": { "answer": "B", "explanation": "Càng lên cao nhiệt độ càng giảm và độ ẩm thay đổi, tạo nên các vành đai thực vật khác nhau theo độ cao địa hình." },
+    "48": { "answer": "B", "explanation": "Thực vật là sinh vật sản xuất, cung cấp thức ăn và nơi cư trú cho hầu hết các loài động vật." },
+    "49": { "answer": "C", "explanation": "Rừng có vai trò sinh thái toàn diện: điều hòa khí hậu, giữ đất chống xói mòn, điều tiết dòng chảy và bảo tồn đa dạng sinh học." },
+    "50": { "answer": "D", "explanation": "Trồng rừng, lập khu bảo tồn thiên nhiên và bảo vệ đa dạng sinh học là các hoạt động tích cực của con người đối với sinh vật." }
+  },
+  "trueFalse": {
+    "1": {
+      "a": { "answer": true, "explanation": "Đúng theo thông tin bài đọc: băng tuyết là nguồn cung cấp nước quan trọng cho sông ở vùng núi cao và vĩ độ cao." },
+      "b": { "answer": true, "explanation": "Đúng: vào mùa xuân – đầu hạ, nhiệt độ tăng làm băng tuyết tan nhanh tạo lũ xuân ở các sông ôn đới." },
+      "c": { "answer": false, "explanation": "Sai: lượng băng tuyết tan phụ thuộc rất chặt chẽ vào sự biến thiên nhiệt độ." },
+      "d": { "answer": false, "explanation": "Sai: mùa đông ở Xi-bia sông đóng băng; mùa lũ lớn nhất của sông Ô-bi diễn ra vào mùa xuân – đầu hạ khi băng tan." }
+    },
+    "2": {
+      "a": { "answer": true, "explanation": "Đúng: nước mưa là nguồn cung cấp nước chủ yếu cho phần lớn sông ngòi trên thế giới." },
+      "b": { "answer": false, "explanation": "Sai: chế độ nước sông còn phụ thuộc vào băng tuyết tan, nước ngầm, địa hình, thực vật và hồ đầm." },
+      "c": { "answer": true, "explanation": "Đúng: khí hậu nhiệt đới phân mùa mưa – khô sâu sắc làm sông có mùa lũ và mùa cạn chênh lệch rất rõ." },
+      "d": { "answer": false, "explanation": "Sai: tháng 8 là mùa hạ (mùa mưa) ở Bắc Bộ, không phải mùa đông." }
+    },
+    "3": {
+      "a": { "answer": false, "explanation": "Sai: ở đồng bằng bằng phẳng, nước sông chảy êm đềm và thoát nước chậm." },
+      "b": { "answer": true, "explanation": "Đúng: độ dốc lớn làm nước tập trung nhanh về lòng sông, khiến mực nước lên đột ngột dễ gây lũ quét." },
+      "c": { "answer": true, "explanation": "Đúng: độ dốc địa hình tác động trực tiếp đến tốc độ dòng chảy của sông ngòi." },
+      "d": { "answer": false, "explanation": "Sai: giải pháp quan trọng nhất là bảo vệ và phục hồi rừng tự nhiên đầu nguồn, không phải thay thế rừng tự nhiên bằng rừng trồng." }
+    },
+    "4": {
+      "a": { "answer": true, "explanation": "Đúng: nhiều con sông lớn nhận nước đồng thời từ mưa, băng tuyết tan và nước ngầm." },
+      "b": { "answer": false, "explanation": "Sai: sông có nguồn cung cấp hỗn hợp có chế độ dòng chảy tương đối phức tạp, có thể có nhiều đỉnh lũ." },
+      "c": { "answer": true, "explanation": "Đúng: mưa và băng tuyết tan xảy ra vào các thời điểm khác nhau tùy khí hậu và nhiệt độ, tạo nên các đỉnh lũ khác nhau." },
+      "d": { "answer": false, "explanation": "Sai: sông Nin có lượng nước lớn quanh năm chủ yếu nhờ nguồn nước mưa dồi dào từ vùng xích đạo và cận xích đạo ở thượng nguồn." }
+    }
+  }
+}
