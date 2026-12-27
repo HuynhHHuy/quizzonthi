@@ -284,14 +284,16 @@ export function App() {
         />
       )}
 
-      <footer className="mt-12 border-t border-slate-200/80 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-        <p className="font-semibold text-slate-700 dark:text-slate-300">
-          Cổng Ôn Thi Cuối Kì Khối 10 — Trường THPT Cái Bè
-        </p>
-        <p className="mt-1">
-          Tiến độ học tập được lưu trực tiếp trên trình duyệt của bạn • Không cần tài khoản
-        </p>
-      </footer>
+      {view.type !== 'practice' && view.type !== 'mock' && (
+        <footer className="mt-10 border-t border-slate-200/80 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          <p className="font-semibold text-slate-700 dark:text-slate-300">
+            Cổng Ôn Thi Cuối Kì Khối 10 — Trường THPT Cái Bè
+          </p>
+          <p className="mt-1">
+            Tiến độ học tập được lưu trực tiếp trên trình duyệt • Không cần tài khoản
+          </p>
+        </footer>
+      )}
     </div>
   );
 }
