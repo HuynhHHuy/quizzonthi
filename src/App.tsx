@@ -190,6 +190,17 @@ export function App() {
           bookmarksBySubject={bookmarksBySubject}
           inProgress={inProgress}
           onSelectSubject={handleSelectSubject}
+          onQuickPractice={(subjectId) => {
+            const subject = getSubjectById(subjectId);
+            if (!subject || subject.exams.length === 0) return;
+            setView({
+              type: 'practice',
+              subjectId,
+              examId: subject.exams[0].id,
+              filter: 'all',
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
           onResumeSession={() => {
             if (inProgress) {
               setView({ type: 'mock', session: inProgress });
