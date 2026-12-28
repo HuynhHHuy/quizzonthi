@@ -27,6 +27,7 @@ import { SubjectPage } from './components/SubjectPage';
 import { PracticeView } from './components/PracticeView';
 import { MockExamView } from './components/MockExamView';
 import { ResultView } from './components/ResultView';
+import { Footer } from './components/Footer';
 
 type ViewState =
   | { type: 'home' }
@@ -76,10 +77,19 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSelectSubject = (subjectId: string) => {
-    const subject = getSubjectById(subjectId);
-    if (!subject || subject.exams.length === 0) return;
-    setView({ type: 'subject', subjectId, examId: subject.exams[0].id });
+  const handleSelectExam = (subjectId: string, examId: string) => {
+    setView({ type: 'subject', subjectId, examId });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleReviewAttempt = (attempt: ExamAttemptSummary) => {
+    if (!attempt.session || !attempt.result) return;
+    setView({
+      type: 'result',
+      session: attempt.session,
+      result: attempt.result,
+      elapsedSeconds: attempt.elapsedSeconds,
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -158,6 +168,8 @@ export function App() {
         tfFullCorrect: result.tfFullCorrect,
         tfTotal: result.tfTotal,
         wrongQuestionIds: result.wrongQuestionIds,
+        session: finalSession,
+        result,
       };
       setHistory(addHistoryAttempt(summary));
 
@@ -173,13 +185,28 @@ export function App() {
     []
   );
 
+  const currentSubjectId =
+    view.type === 'subject' || view.type === 'practice'
+      ? view.subjectId
+      : view.type === 'mock' || view.type === 'result'
+        ? view.session.subjectId
+        : undefined;
+
   return (
     <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
       <Navbar
         theme={theme}
+        subjects={subjects}
+        history={history}
+        currentSubjectId={currentSubjectId}
         onToggleTheme={handleToggleTheme}
         onGoHome={handleGoHome}
-        showHomeButton={view.type !== 'home'}
+        onSelectSubject={(subjectId) => {
+          const subject = getSubjectById(subjectId);
+          if (!subject || subject.exams.length === 0) return;
+          handleSelectExam(subjectId, subject.exams[0].id);
+        }}
+        onReviewAttempt={handleReviewAttempt}
       />
 
       {view.type === 'home' && (
@@ -189,18 +216,7 @@ export function App() {
           wrongBySubject={wrongBySubject}
           bookmarksBySubject={bookmarksBySubject}
           inProgress={inProgress}
-          onSelectSubject={handleSelectSubject}
-          onQuickPractice={(subjectId) => {
-            const subject = getSubjectById(subjectId);
-            if (!subject || subject.exams.length === 0) return;
-            setView({
-              type: 'practice',
-              subjectId,
-              examId: subject.exams[0].id,
-              filter: 'all',
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          onSelectExam={handleSelectExam}
           onResumeSession={() => {
             if (inProgress) {
               setView({ type: 'mock', session: inProgress });
@@ -231,6 +247,7 @@ export function App() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             onStartMock={(config) => handleStartMock(subject.id, view.examId, config)}
+            onReviewAttempt={handleReviewAttempt}
             onBack={handleGoHome}
           />
         );
@@ -301,9 +318,15 @@ export function App() {
       )}
 
       {view.type !== 'practice' && view.type !== 'mock' && (
-        <footer className="mt-12 border-t border-[var(--line)] py-6 text-center text-xs text-[var(--ink-muted)]">
-          <p className="font-medium text-[var(--ink)]">Trường THPT Cái Bè · Ôn thi cuối kì</p>
-        </footer>
+        <Footer
+          subjects={subjects}
+          onGoHome={handleGoHome}
+          onSelectExam={handleSelectExam}
+          onQuickPractice={(subjectId, examId) => {
+            setView({ type: 'practice', subjectId, examId, filter: 'all' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
       )}
     </div>
   );

@@ -131,6 +131,8 @@ export interface ExamAttemptSummary {
   tfFullCorrect: number;
   tfTotal: number;
   wrongQuestionIds: string[];
+  session?: ActiveMockSession;
+  result?: MockScoreResult;
 }
 
 export interface MockScoreResult {

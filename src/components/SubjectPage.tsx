@@ -1,5 +1,13 @@
-import { useState } from 'react';
-import { ArrowLeft, Minus, Plus } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  Award,
+  BookMarked,
+  FileText,
+  Minus,
+  Plus,
+} from 'lucide-react';
 import type { Exam, ExamAttemptSummary, MockExamConfig, Subject } from '../types/exam';
 import { formatDuration } from '../lib/scoring';
 
@@ -13,6 +21,7 @@ interface SubjectPageProps {
   onClearHistory: () => void;
   onStartPractice: (filter: 'all' | 'wrong' | 'bookmarks') => void;
   onStartMock: (config: MockExamConfig) => void;
+  onReviewAttempt: (attempt: ExamAttemptSummary) => void;
   onBack: () => void;
 }
 
@@ -26,6 +35,7 @@ export function SubjectPage({
   onClearHistory,
   onStartPractice,
   onStartMock,
+  onReviewAttempt,
   onBack,
 }: SubjectPageProps) {
   const exam: Exam = subject.exams.find((e) => e.id === selectedExamId) || subject.exams[0];
@@ -38,7 +48,20 @@ export function SubjectPage({
   const [shuffleQuestions, setShuffleQuestions] = useState(true);
   const [shuffleOptions, setShuffleOptions] = useState(true);
 
+  const avgScore = useMemo(() => {
+    if (history.length === 0) return null;
+    const sum = history.reduce((acc, h) => acc + h.totalScore, 0);
+    return (sum / history.length).toFixed(2);
+  }, [history]);
+
   const canTakeMock = exam.stats.answeredMcqCount > 0 || exam.stats.answeredTfCount > 0;
+
+  const handleSelectExamItem = (item: Exam) => {
+    onSelectExam(item.id);
+    setMcqCount(Math.min(18, item.stats.answeredMcqCount));
+    setTfCount(Math.min(4, item.stats.answeredTfCount));
+    setDurationMinutes(item.defaultDurationMinutes || 45);
+  };
 
   const handleLaunchMock = () => {
     onStartMock({
@@ -62,67 +85,140 @@ export function SubjectPage({
   if (exam.stats.essayCount > 0) scopeFacts.push(`${exam.stats.essayCount} tự luận`);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-5 sm:px-6 sm:py-8">
+    <main className="mx-auto max-w-4xl space-y-4 px-4 py-5 sm:space-y-5 sm:px-6 sm:py-8">
       <button
         onClick={onBack}
-        className="mb-4 inline-flex h-9 items-center gap-1.5 text-sm font-medium text-[var(--ink-muted)] transition hover:text-[var(--ink)]"
+        className="inline-flex h-10 items-center gap-1.5 text-sm font-medium text-[var(--ink-muted)] transition hover:text-[var(--ink)]"
       >
         <ArrowLeft className="h-4 w-4" />
         Môn học
       </button>
 
-      {/* Document Header */}
-      <section className="rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-5 sm:p-6">
+      {/* Subject Overview + Per-Subject Results */}
+      <section className="rounded-2xl border border-[var(--line)] bg-[var(--sheet)] p-4 sm:p-6">
         <h1 className="text-xl font-semibold tracking-tight text-[var(--ink)] sm:text-2xl">
           {subject.name}
         </h1>
-        <p className="mt-1 text-sm text-[var(--ink-muted)]">{exam.title}</p>
-        <p className="mt-3 text-xs font-medium text-[var(--ink-muted)] tabular-nums sm:text-sm">
-          {scopeFacts.join(' · ')}
-        </p>
+        <p className="mt-1 text-sm text-[var(--ink-muted)]">{subject.description}</p>
 
-        {/* Multi-exam selector if > 1 file */}
-        {subject.exams.length > 1 && (
-          <div className="mt-4 border-t border-[var(--line)] pt-4">
-            <p className="mb-2 text-xs font-medium text-[var(--ink-muted)]">
-              Chọn bộ đề ({subject.exams.length})
-            </p>
-            <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-              {subject.exams.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => onSelectExam(item.id)}
-                  className={`shrink-0 rounded-lg border px-3 py-2 text-xs font-medium transition ${
-                    item.id === exam.id
-                      ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                      : 'border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  {item.title}
-                </button>
-              ))}
+        {/* Per-Subject Stats */}
+        <dl className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-3">
+            <dt className="flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+              <Award className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
+              <span className="truncate">Điểm TB</span>
+            </dt>
+            <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--ink)]">
+              {avgScore ?? '—'}
+            </dd>
+            <div className="text-[11px] text-[var(--ink-muted)] tabular-nums">
+              {history.length} lượt thi
             </div>
           </div>
-        )}
 
-        {/* Primary Actions */}
-        <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-          <button onClick={() => onStartPractice('all')} className="ts-button w-full">
-            Ôn tập tự do
-          </button>
-          <button
-            disabled={!canTakeMock}
-            onClick={() => setShowMockSetup((v) => !v)}
-            className="ts-button-secondary w-full"
-          >
-            {showMockSetup ? 'Đóng cấu hình thi thử' : 'Thi thử tính giờ'}
-          </button>
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-3">
+            <dt className="flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[var(--err)]" />
+              <span className="truncate">Câu sai</span>
+            </dt>
+            <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--ink)]">
+              {wrongIds.length}
+            </dd>
+            <div className="text-[11px] text-[var(--ink-muted)]">Cần ôn lại</div>
+          </div>
+
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-3">
+            <dt className="flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+              <BookMarked className="h-3.5 w-3.5 shrink-0 text-[var(--warn)]" />
+              <span className="truncate">Đã lưu</span>
+            </dt>
+            <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--ink)]">
+              {bookmarkIds.length}
+            </dd>
+            <div className="text-[11px] text-[var(--ink-muted)]">Đánh dấu</div>
+          </div>
+        </dl>
+      </section>
+
+      {/* Multi-Exam Selector List */}
+      <section className="rounded-2xl border border-[var(--line)] bg-[var(--sheet)] p-4 sm:p-6">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="text-base font-semibold text-[var(--ink)]">
+            Danh sách đề ({subject.exams.length})
+          </h2>
+          <span className="text-xs text-[var(--ink-muted)]">Chọn đề để ôn hoặc thi thử</span>
+        </div>
+
+        <div className="mt-3 space-y-2">
+          {subject.exams.map((item, idx) => {
+            const isSelected = item.id === exam.id;
+            const itemHistory = history.filter((h) => h.examId === item.id);
+            const bestScore =
+              itemHistory.length > 0
+                ? Math.max(...itemHistory.map((h) => h.totalScore)).toFixed(2)
+                : null;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => handleSelectExamItem(item)}
+                className={`flex w-full items-start justify-between gap-3 rounded-xl border p-3.5 text-left transition active:scale-[0.99] ${
+                  isSelected
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                    : 'border-[var(--line)] bg-[var(--paper)] hover:border-[var(--accent)]'
+                }`}
+              >
+                <div className="flex min-w-0 items-start gap-3">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--sheet)] text-[var(--accent)]">
+                    <FileText className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-[var(--ink)]">
+                      Đề {idx + 1}: {item.title}
+                    </div>
+                    <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+                      {item.stats.mcqCount} trắc nghiệm · {item.stats.trueFalseCount} đúng–sai ·{' '}
+                      {item.stats.essayCount} tự luận
+                    </div>
+                  </div>
+                </div>
+                {bestScore !== null && (
+                  <span className="shrink-0 rounded-md bg-[var(--sheet)] px-2 py-1 text-xs font-semibold tabular-nums text-[var(--ink)]">
+                    Cao nhất {bestScore}đ
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Selected Exam Summary & Actions */}
+        <div className="mt-4 border-t border-[var(--line)] pt-4">
+          <p className="text-xs font-medium text-[var(--ink-muted)] tabular-nums sm:text-sm">
+            Đang chọn: <strong className="text-[var(--ink)]">{exam.title}</strong> (
+            {scopeFacts.join(' · ')})
+          </p>
+
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+            <button onClick={() => onStartPractice('all')} className="ts-button w-full">
+              Ôn tập tự do
+            </button>
+            <button
+              disabled={!canTakeMock}
+              onClick={() => setShowMockSetup((v) => !v)}
+              className="ts-button-secondary w-full"
+            >
+              {showMockSetup ? 'Đóng cấu hình thi thử' : 'Thi thử tính giờ'}
+            </button>
+          </div>
         </div>
 
         {/* Inline Mock Exam Configuration */}
         {showMockSetup && canTakeMock && (
           <div className="mt-5 border-t border-[var(--line)] pt-5">
-            <h2 className="text-sm font-semibold text-[var(--ink)]">Cấu hình bài thi thử</h2>
+            <h3 className="text-sm font-semibold text-[var(--ink)]">Cấu hình bài thi thử</h3>
 
             <div className="mt-3 grid grid-cols-2 gap-2.5">
               <button
@@ -262,7 +358,7 @@ export function SubjectPage({
       </section>
 
       {/* Personal Review Shortcuts */}
-      <section className="mt-3 grid grid-cols-2 gap-3">
+      <section className="grid grid-cols-2 gap-3">
         <button
           disabled={wrongIds.length === 0}
           onClick={() => onStartPractice('wrong')}
@@ -286,8 +382,8 @@ export function SubjectPage({
         </button>
       </section>
 
-      {/* History Ledger */}
-      <section className="mt-6 rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-5">
+      {/* Per-Subject History Ledger */}
+      <section className="rounded-2xl border border-[var(--line)] bg-[var(--sheet)] p-4 sm:p-6">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-base font-semibold text-[var(--ink)]">
             Lịch sử thi thử {subject.shortName}
@@ -307,27 +403,41 @@ export function SubjectPage({
             Chưa có lượt thi thử nào cho môn này.
           </p>
         ) : (
-          <div className="mt-3 divide-y divide-[var(--line)]">
-            {history.slice(0, 10).map((item) => (
-              <div
-                key={item.id}
-                className="flex items-baseline justify-between gap-3 py-3 text-sm tabular-nums"
-              >
-                <div className="min-w-0">
-                  <div className="font-medium text-[var(--ink)]">
-                    P.I: {item.mcqCorrect}/{item.mcqTotal} · P.II: {item.tfFullCorrect}/
-                    {item.tfTotal} trọn điểm
+          <div className="mt-3 space-y-2">
+            {history.slice(0, 15).map((item) => {
+              const canReview = Boolean(item.session && item.result);
+              return (
+                <div
+                  key={item.id}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--paper)] p-3 text-sm tabular-nums"
+                >
+                  <div className="min-w-0">
+                    <div className="truncate font-medium text-[var(--ink)]">{item.examTitle}</div>
+                    <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                      P.I: {item.mcqCorrect}/{item.mcqTotal} · P.II: {item.tfFullCorrect}/
+                      {item.tfTotal} trọn điểm · {new Date(item.completedAt).toLocaleString('vi-VN')}{' '}
+                      · {formatDuration(item.elapsedSeconds)}
+                    </div>
                   </div>
-                  <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
-                    {new Date(item.completedAt).toLocaleString('vi-VN')} ·{' '}
-                    {formatDuration(item.elapsedSeconds)}
+                  <div className="flex shrink-0 flex-col items-end gap-1.5">
+                    <span className="font-semibold text-[var(--ink)]">
+                      {item.totalScore.toFixed(2)} / {item.maxScore}
+                    </span>
+                    {canReview ? (
+                      <button
+                        type="button"
+                        onClick={() => onReviewAttempt(item)}
+                        className="min-h-[34px] rounded-lg border border-[var(--line)] bg-[var(--sheet)] px-2.5 text-xs font-semibold text-[var(--accent)] transition active:scale-95 hover:border-[var(--accent)]"
+                      >
+                        Xem bài làm
+                      </button>
+                    ) : (
+                      <span className="text-[11px] text-[var(--ink-muted)]">Bản lưu cũ</span>
+                    )}
                   </div>
                 </div>
-                <div className="shrink-0 font-semibold text-[var(--ink)]">
-                  {item.totalScore.toFixed(2)} / {item.maxScore}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>

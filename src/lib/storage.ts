@@ -53,7 +53,7 @@ export function getHistory(): ExamAttemptSummary[] {
 }
 
 export function addHistoryAttempt(attempt: ExamAttemptSummary): ExamAttemptSummary[] {
-  const list = [attempt, ...getHistory()].slice(0, 50);
+  const list = [attempt, ...getHistory()].slice(0, 20);
   safeWrite(KEYS.history, list);
   return list;
 }

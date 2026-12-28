@@ -576,17 +576,19 @@ async function main() {
       );
     }
 
-    if (exams.length > 0) {
-      subjects.push({
-        id: subjectId,
-        name: meta.name,
-        shortName: meta.shortName,
-        description: meta.description,
-        icon: meta.icon,
-        accent: meta.accent,
-        exams,
-      });
+    if (exams.length === 0) {
+      console.log(`[sync-exams] ${subjectId}: chưa có tệp đề thi (.docx)`);
     }
+
+    subjects.push({
+      id: subjectId,
+      name: meta.name,
+      shortName: meta.shortName,
+      description: meta.description,
+      icon: meta.icon,
+      accent: meta.accent,
+      exams,
+    });
   }
 
   fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
