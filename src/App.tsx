@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import type {
   ActiveMockSession,
   ExamAttemptSummary,
@@ -328,6 +329,7 @@ export function App() {
           }}
         />
       )}
+      <Analytics />
     </div>
   );
 }
